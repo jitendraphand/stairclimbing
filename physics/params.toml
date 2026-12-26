@@ -1,0 +1,83 @@
+# Every input to the physics model. SI units (m, kg, N, s), angles in degrees.
+# Body axes: s runs along the flat lower track run uphill
+# (0 = its downhill end),
+# w is height above that run. The CAD "rear" (+y) is the uphill end; the rider faces downhill.
+
+[stair]
+rise = 0.190
+going = 0.250
+steps = 8             # one flight; two flights per storey
+
+[building]            # ASSUMED: the brief says only "stair well, up to 4 floors"
+floors = 4            # storeys climbed
+floor_height = 3.04   # 2 flights x 8 risers x 190 mm
+flights_per_floor = 2
+flight_width = 1.0
+well_gap = 0.10       # between the two flights
+wall_clearance = 0.03
+
+[track]               # CAD log: s = CAD y + 0.460, w = CAD z
+# Rollers seen from the side: [s, w of centre, radius to the outside of the belt]
+rollers = [[-0.070, 0.135, 0.078], [0.0, 0.060, 0.060], [0.920, 0.060, 0.060], [1.032, 0.225, 0.087]]
+gauge = 0.536         # centre to centre of the two tracks
+belt_width = 0.096
+
+[envelope]            # overall plan size
+length = 1.267
+width = 0.640
+
+[chassis]             # everything that tilts with the tracks. Masses from the CAD log
+mass = 93.4
+s = 0.606
+w = 0.149
+inertia = 12.0        # pitch, about its own CG, ESTIMATED
+
+[deck]                # seat, backrest, footrest, electronics: on the levelling pin
+mass = 27.2
+s = -0.089            # CG relative to the pin, deck level
+w = 0.146
+inertia = 3.0         # ESTIMATED
+pivot_s = 0.780
+pivot_w = 0.255
+max_tilt = 42.0       # levelling is one-way, 0 to this
+
+[rider]
+mass = 120.0
+s = -0.060
+w = 0.455             # CG relative to the pin
+inertia = 9.0
+lean = 0.15           # fore-aft or sideways shift of the upper body CG
+lean_fraction = 0.6   # share of body mass that moves with the lean
+
+[landing_arm]         # pair of swinging arms at the uphill end
+pivot_s = 0.675
+pivot_w = 0.100
+length = 0.375
+wheel_radius = 0.045
+max_angle = 65.0
+rate = 5.0            # deg/s, ASSUMED
+
+[antitip]             # sliding legs at the downhill end
+reach = 0.290         # wheel centre beyond the downhill end of the flat run
+wheel_radius = 0.040
+wheel_w = 0.065
+
+[drive]
+speed = 0.10          # m/s along the slope
+drive_radius = 0.0637
+efficiency = 0.60     # battery to belt (motor, gearbox, belt flexing)
+belt_loss = 0.08      # extra belt pull as a fraction of weight
+standby_power = 40.0
+battery_wh = 640.0
+usable = 0.8
+estop_time = 0.25     # s to bring the belt to rest
+
+[leveller]
+rate = 15.0           # deg/s, ASSUMED
+gain = 3.0            # 1/s, tilt error to rate
+deadband = 0.3        # deg
+lever = 0.103         # pin height above the actuator line, deck level
+
+[friction]            # rubber against the stair. See docs for where these come from.
+cleat = 1.2           # ASSUMED effective grip with lugs hooked on a nosing
+floor = 0.7           # dry floor, skid turning
