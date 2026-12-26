@@ -73,9 +73,9 @@ def make(p, series, res):
     # 1 snapshots at the top edge
     f, ax = plt.subplots(2, 4, figsize=(11, 6.2))
     ta = [int(np.argmin(abs(a["cg_x"] - top + .25))), int(np.argmax(a["arm_N"] > 40))]
-    k = np.where((a["arm_N"] > 100) & (a["pitch"] < math.radians(18)))[0]
+    k = np.where((a["arm_N"] > 100) & (a["pitch"] < math.radians(18)) & (a["cg_x"] > top / 2))[0]
     ta += [int(k[0]), int(len(a["t"]) - 420)]
-    kb = int(np.argmax((b["pitch"] < math.radians(30)) & (b["t"] > 25)))
+    kb = int(np.argmax((b["pitch"] < math.radians(30)) & (b["cg_x"] > top / 2)))
     tb = [int(np.argmin(abs(b["cg_x"][:kb] - top + .25))), kb,
           kb + int(np.argmax(b["pitch"][kb:] < math.radians(5))), len(b["t"]) - 25]
     for row, (r, idx) in enumerate(((a, ta), (b, tb))):

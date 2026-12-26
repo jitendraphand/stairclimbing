@@ -1,6 +1,7 @@
 """Run everything, write results.json and the figures used in docs/feasibility.md."""
 import json
 import math
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +9,7 @@ import numpy as np
 import figures
 from model import (antitip_margin, cg_on_slope, concepts, contact_scan, flat_run, landing, lean_shift,
                    load, pitch, side_margin, sizing, slope_margins, topple, variant)
-from sim import simulate, summary
+from sim import edge_rates, simulate, summary
 from stairwell import depth_bounds, length_tradeoff, min_landing_depth, skid_turn, trip
 
 OUT = Path(__file__).parent / "results.json"
@@ -32,6 +33,13 @@ def scenarios(p):
     down_up = variant(p, rider__s=s0 - lean)
     lean_up = variant(p, rider__s=s0 + lean)
     light = variant(p, rider__mass=45.0)
+    s38 = variant(p, stair__rise=.25 * math.tan(math.radians(38)))
+    # moments for the faults, read off the normal runs
+    up, dn = simulate(p, "up"), simulate(p, "down")
+    mid = (p["stair"]["steps"] - 1) * p["stair"]["going"] / 2
+    t_mid = float(up["t"][np.argmax(up["cg_x"] > mid)])
+    t_low = float(up["t"][np.argmax((up["cg_x"] > 2 * mid) & (up["pitch"] < math.radians(20)))])
+    t_lift = float(dn["t"][np.argmax(dn["pitch"] > math.radians(15))])
     runs = {
         "climb": (p, "up", {}), "descend": (p, "down", {}),
         "climb, landing arms not used": (p, "up", {"arm": False}),
@@ -43,19 +51,22 @@ def scenarios(p):
         "climb, 45 kg rider": (light, "up", {}), "descend, 45 kg rider": (light, "down", {}),
         "climb, leveller dead, no interlock": (p, "up", {"leveller": False}),
         "climb, leveller dead, stop at 5 deg": (p, "up", {"leveller": False, "tilt_stop": 5.0}),
-        "climb, leveller jams mid-flight, no interlock": (p, "up", {"lev_fail_at": 22.0}),
-        "climb, leveller jams mid-flight, stop at 5 deg": (p, "up", {"lev_fail_at": 22.0, "tilt_stop": 5.0}),
+        "climb, leveller jams mid-flight, no interlock": (p, "up", {"lev_fail_at": t_mid}),
+        "climb, leveller jams mid-flight, stop at 5 deg": (p, "up", {"lev_fail_at": t_mid, "tilt_stop": 5.0}),
         "climb, grip 0.9": (p, "up", {"mu": 0.9}),
         "climb, grip 0.7": (p, "up", {"mu": 0.7}), "descend, grip 0.7": (p, "down", {"mu": 0.7}),
-        "climb, stop while the arms lower": (p, "up", {"stop_at": 50.0}),
-        "descend, stop while the arms lift": (p, "down", {"stop_at": 13.0}),
+        "climb, stop while the arms lower": (p, "up", {"stop_at": t_low}),
+        "descend, stop while the arms lift": (p, "down", {"stop_at": t_lift}),
         "climb 150x300 stair, rider leaning uphill": (variant(lean_up, stair__rise=.15, stair__going=.30), "up", {}),
+        "climb 38 deg stair": (s38, "up", {}), "descend 38 deg stair": (s38, "down", {}),
         "climb 220x220 stair (45 deg)": (variant(p, stair__rise=.22, stair__going=.22), "up", {}),
+        "climb 220x220 stair (45 deg), foot interlock off": (variant(p, stair__rise=.22, stair__going=.22), "up", {"feet": False}),
     }
     series, out = {}, {}
     for name, (q, d, kw) in runs.items():
         r = simulate(q, d, **kw)
         series[name], out[name] = r, summary(r)
+        out[name]["edge_rate_deg_s"] = edge_rates(q, r)
         want = (q["stair"]["steps"] - 1) * q["stair"]["going"] + 0.75 if d == "up" else -0.75
         out[name]["finished"] = bool((r["x"][-1] > want) if d == "up" else (r["x"][-1] < want)) and not r["tipped"]
     return series, out
@@ -74,22 +85,32 @@ def one_arm(p, static):
     lim = a["tested_load"] * a["tested_factor"]
     need = landing(p)["arm_angle_needed_deg"]
     sims = []
-    for k in (1e5, 2e5, 4e5):
+    for k in (1.5e5, 2.5e5, 4e5):                       # one tyre, 2.5e5 is the CAD specification
         c = 0.3 * math.sqrt(k * 250)                    # about 15% damping, ASSUMED
         for kind, deg, kw in (("stops short at the edge", 4.0, {"arm_fix": need - 4}),
                               ("stops short at the edge", 8.0, {"arm_fix": need - 8}),
                               ("gives way while lowering", 1.0, {"arm_slip": 1.0}),
                               ("gives way while lowering", 3.0, {"arm_slip": 3.0})):
-            r = simulate(p, "up", arm_k=k, arm_c=c, T=56, **kw)
-            seen = r["arm_N"] * ((r["pitch"] < 0.12) | ("edge" in kind))   # only after the fault
-            i = int(np.argmax(seen))
-            f = float(seen[i])
-            sims.append({"case": kind, "deg": deg, "stiffness_N_m": k, "peak_N": f,
-                         "pitch_at_peak_deg": float(np.degrees(r["pitch"][i])),
-                         "gap_mm": 1000 * a["length"] * math.radians(deg) * (
-                             math.cos(math.radians(need) - th) if "edge" in kind else 0.99),
-                         "yield_factor": lim / f, "tipped": r["tipped"]})
-    table = [{"gap_mm": g, **{f"k_{int(k / 1e3)}k": catch_force(static, g / 1000, k) for k in (1e5, 2e5, 4e5)}}
+            for on in (False, True) if "edge" in kind else (True,):
+                r = simulate(p, "up", arm_k=k, arm_c=c, feet=on, **kw)
+                seen = r["arm_N"] * ((r["pitch"] < 0.12) | ("edge" in kind))   # only after the fault
+                i = int(np.argmax(seen))
+                f = float(seen[i])
+                sims.append({"case": kind, "deg": deg, "foot_interlock": on, "stiffness_N_m": k, "peak_N": f,
+                             "pitch_at_peak_deg": float(np.degrees(r["pitch"][i])),
+                             "gap_mm": 1000 * a["length"] * math.radians(deg) * (
+                                 math.cos(math.radians(need) - th) if "edge" in kind else 0.99),
+                             "stopped_before_edge": bool(r["cg_x"].max() < (p["stair"]["steps"] - 1) * p["stair"]["going"]),
+                             "yield_factor": lim / f, "tipped": r["tipped"]})
+        steep = variant(p, stair__rise=.22, stair__going=.22)
+        for kind, q, d, kw in (("lugs slip while descending", p, "down", {"mu": 0.7}),
+                               ("45 deg stair, interlock off", steep, "up", {"feet": False}),
+                               ("leveller dead, both interlocks off", p, "up", {"leveller": False, "feet": False}),
+                               ("leveller jams, interlock off", p, "up", {"lev_fail_at": 50.0})):
+            r = simulate(q, d, arm_k=k, arm_c=c, **kw)
+            f = float(r["arm_N"].max())
+            sims.append({"case": kind, "stiffness_N_m": k, "peak_N": f, "yield_factor": lim / f, "tipped": r["tipped"]})
+    table = [{"gap_mm": g, **{f"k_{int(k / 1e3)}k": catch_force(static, g / 1000, k) for k in (1.5e5, 2.5e5, 4e5)}}
              for g in (0, 2, 5, 10, 20, 50)]
     return {"simulated": sims, "energy_method": table}
 
@@ -109,15 +130,72 @@ def no_arms(p):
     return rows
 
 
-def steepest(p, spare=0.0):
-    """Steepest stair (deg) the landing arms reach with `spare` degrees of swing left."""
+def steepest(p, spare=0.0, lean=False):
+    """Steepest stair (deg) the landing arms reach with `spare` degrees of swing left,
+    for a 45 or 120 kg rider, upright or leaning 150 mm downhill."""
+    e = -p["rider"]["lean"] * p["rider"]["lean_fraction"] if lean else 0.0
     best = 0.0
     for deg in np.arange(20, 46, 0.1):
-        q = variant(p, stair__rise=0.25 * math.tan(math.radians(deg)))
+        q = variant(p, stair__rise=0.25 * math.tan(math.radians(deg)), rider__s=p["rider"]["s"] + e)
         need = max(landing(variant(q, rider__mass=m))["arm_angle_needed_deg"] for m in (45.0, 120.0))
         if need <= p["landing_arm"]["max_angle"] - spare:
             best = deg
     return best
+
+
+def edge_speed_rules(p):
+    """Pitching rate and time per flight under different slow-down rules at the edges."""
+    rules = {"no slow-down, 0.10 m/s": (0.10, 0.04, 0), "0.04 m/s everywhere at an edge, sensors only": (0.04, 0.04, 0),
+             "and 0.016 m/s over the top edge": (0.04, 0.016, 0),
+             "and slow until the tracks settle (used here)": (0.04, 0.016, 1),
+             "same, 0.03 m/s": (0.03, 0.016, 1), "same, sensors with no look-ahead": (0.04, 0.016, 1)}
+    out = {}
+    for name, (v, c, st) in rules.items():
+        q = variant(p, drive__edge_speed=v, drive__cross_speed=c, drive__slow_until_settled=st)
+        if "look-ahead" in name:
+            q = variant(q, drive__edge_look=0.0)
+        out[name] = {}
+        for d in ("up", "down"):
+            r = simulate(q, d)
+            s = summary(r)
+            out[name][d] = {**edge_rates(q, r), "peak_arm_N": s["peak_arm_N"], "duration_s": s["duration_s"]}
+    return out
+
+
+def start_phases(p, n=9):
+    """The same flight from n start positions spread over one step."""
+    x_up, x_dn, g = -0.75, (p["stair"]["steps"] - 1) * p["stair"]["going"] + 1.0, p["stair"]["going"]
+    rows = []
+    for d, x0, sgn in (("up", x_up, -1), ("down", x_dn, 1)):
+        for i in range(n):
+            r = simulate(p, d, start=x0 + sgn * i * g / n)
+            s = summary(r)
+            rows.append({"direction": d, "phase": i, **edge_rates(p, r), "peak_arm_N": s["peak_arm_N"],
+                         "max_seat_tilt_deg": s["max_deck_tilt_deg"], "tipped": r["tipped"]})
+    return rows
+
+
+def seat_tilt(p):
+    """Peak seat tilt on the two steepest stairs, with leans, both ways, and rocked onto the legs."""
+    lean = p["rider"]["lean"] * p["rider"]["lean_fraction"]
+    out = {}
+    for deg in (math.degrees(pitch(p)[0]), 38.0):
+        s = variant(p, stair__rise=p["stair"]["going"] * math.tan(math.radians(deg)))
+        rows = []
+        for m in (120.0, 45.0):
+            for e in (-lean, 0.0, lean):
+                q = variant(s, rider__mass=m, rider__s=p["rider"]["s"] + e)
+                for d in ("up", "down"):
+                    r = simulate(q, d)
+                    top = (q["stair"]["steps"] - 1) * q["stair"]["going"]
+                    rows.append({"rider_kg": m, "shift_m": e, "direction": d,
+                                 "seat_deg": summary(r)["max_deck_tilt_deg"], "edge_rate_deg_s": edge_rates(q, r),
+                                 "finished": bool(r["cg_x"][-1] > top + 0.5 if d == "up" else r["cg_x"][-1] < -0.5),
+                                 "arm_swing_needed_deg": landing(q)["arm_angle_needed_deg"]})
+        out[f"{deg:.1f}"] = {"runs": rows, "worst_deg": max(x["seat_deg"] for x in rows),
+                             "rocked_onto_legs_deg": max(0.0, deg + antitip_margin(s)["rock_first_deg"]
+                                                         - p["deck"]["max_tilt"])}
+    return out
 
 
 def estops(p):
@@ -126,7 +204,10 @@ def estops(p):
     out = {}
     for label, t_stop in (("normal stop 0.25 s", 0.25), ("track jams 0.02 s", 0.02)):
         q = variant(p, drive__estop_time=t_stop)
-        for direc, t0 in (("down", 33.0), ("up", 20.0)):
+        for direc in ("down", "up"):
+            r = simulate(q, direc)
+            mid = (p["stair"]["steps"] - 1) * p["stair"]["going"] * (0.62 if direc == "down" else 0.40)
+            t0 = float(r["t"][np.argmax(r["cg_x"] < mid if direc == "down" else r["cg_x"] > mid)])
             worst = {"pitch_excursion_deg": 0.0, "deck_deg": 0.0, "tipped": False, "creep_mm": 0.0}
             for i in range(8):
                 ts = t0 + i * d / p["drive"]["speed"] / 8
@@ -143,7 +224,7 @@ def estops(p):
 
 def envelope(p):
     """Worst-phase margin with the worst lean, for stair geometry, rider mass and CG."""
-    stairs = [(.150, .300), (.170, .280), (.175, .250), (.190, .250), (.200, .240), (.220, .220)]
+    stairs = [(.150, .300), (.170, .280), (.175, .250), (.190, .250), (.195, .250), (.200, .240), (.220, .220)]
     rows = []
     for rise, going in stairs:
         for m in (45, 75, 100, 120):
@@ -164,6 +245,21 @@ def envelope(p):
     return rows, cg
 
 
+def turning(p):
+    res = {}
+    res["turn"] = {"bounds": depth_bounds(p), "skid": skid_turn(p)}
+    res["turn"]["min_depth_by_flight_width"] = {
+        f"{w:.2f}": {"skid": min_landing_depth(p, w), "sideways too": min_landing_depth(p, w, omni=True)}
+        for w in (0.9, 1.0, 1.1, 1.2, 1.35, 1.5)}
+    ends = p["envelope"]["length"] - flat_run(p)
+    L = np.arange(0.60, 1.11, 0.02)
+    res["length_tradeoff"] = {"flat_run": L, "margin_deg": length_tradeoff(p, L),
+                              "margin_no_lean_deg": length_tradeoff(p, L, False),
+                              "depth_flight_1.2": [min_landing_depth(p, 1.2, length=x + ends, fine=False) for x in L],
+                              "depth_square": [depth_bounds(p, x + ends)["square_up_m"] for x in L]}
+    return res
+
+
 def main():
     p = load()
     th, _ = pitch(p)
@@ -178,6 +274,11 @@ def main():
     res["contacts"] = {"min": n.min(), "max": n.max(), "share_with_3": float((n >= 3).mean())}
     a = p["drive"]["speed"] / p["drive"]["estop_time"]
     res["estop_equivalent_tilt_deg"] = math.degrees(math.atan(a * math.cos(th) / 9.81))
+    simulate(p, "up", T=.1)                             # compile once, then share the cached code
+    pool = ProcessPoolExecutor()
+    jobs = {k: pool.submit(f, p) for k, f in (
+        ("no_arms", no_arms), ("edge_speed_rules", edge_speed_rules), ("start_phases", start_phases),
+        ("seat_tilt", seat_tilt), ("estop", estops), ("envelope", envelope), ("turning", turning))}
     series, res["scenarios"] = scenarios(p)
     r = series["descend, grip 0.7"]
     k = (r["x"] > 0.4) & (r["x"] < 1.4)
@@ -185,7 +286,7 @@ def main():
     r = series["climb 150x300 stair, rider leaning uphill"]
     k = (r["x"] > 0.6) & (r["x"] < 1.6)
     res["gentle_stair_rock_deg"] = np.degrees(np.ptp(r["pitch"][k]))
-    steady = max(v["peak_arm_N"] for k, v in res["scenarios"].items() if "lean" in k and "150x300" not in k)
+    steady = max(v["peak_arm_N"] for k, v in res["scenarios"].items() if ("lean" in k or "38 deg" in k) and "150x300" not in k)
     A = p["landing_arm"]
     res["one_arm_catch"] = one_arm(p, steady)
     res["one_arm_limits"] = {"steady_worst_N": steady, "other_arm_lets_go_N": 1.5 * steady,
@@ -193,20 +294,16 @@ def main():
                              "yield_at_N": A["tested_load"] * A["tested_factor"],
                              "actuator_hold_limit_N": A["actuator_hold"] / A["actuator_ratio"],
                              "actuator_move_limit_N": A["actuator_move"] / A["actuator_ratio"]}
-    res["no_arms"] = no_arms(p)
-    res["steepest_stair_deg"] = {f"{s:.0f} deg spare": steepest(p, s) for s in (0.0, 3.0)}
-    res["estop"] = estops(p)
-    res["envelope"], res["cg_sweep"] = envelope(p)
-    res["turn"] = {"bounds": depth_bounds(p), "skid": skid_turn(p)}
-    res["turn"]["min_depth_by_flight_width"] = {
-        f"{w:.2f}": {"skid": min_landing_depth(p, w), "sideways too": min_landing_depth(p, w, omni=True)}
-        for w in (0.9, 1.0, 1.1, 1.2, 1.35, 1.5)}
-    ends = p["envelope"]["length"] - flat_run(p)
-    L = np.arange(0.60, 1.11, 0.02)
-    res["length_tradeoff"] = {"flat_run": L, "margin_deg": length_tradeoff(p, L),
-                              "margin_no_lean_deg": length_tradeoff(p, L, False),
-                              "depth_flight_1.2": [min_landing_depth(p, 1.2, length=x + ends, fine=False) for x in L],
-                              "depth_square": [depth_bounds(p, x + ends)["square_up_m"] for x in L]}
+    res["no_arms"] = jobs["no_arms"].result()
+    res["steepest_stair_deg"] = {f"{s:.0f} deg spare" + (", leaning" if e else ""): steepest(p, s, e)
+                                 for s in (0.0, 1.0, 3.0) for e in (False, True)}
+    res["edge_speed_rules"] = jobs["edge_speed_rules"].result()
+    res["start_phases"] = jobs["start_phases"].result()
+    res["seat_tilt"] = jobs["seat_tilt"].result()
+    res["estop"] = jobs["estop"].result()
+    res["envelope"], res["cg_sweep"] = jobs["envelope"].result()
+    res.update(jobs["turning"].result())
+    pool.shutdown()
     s = res["scenarios"]
     res["trip"] = trip(p, s["climb"]["duration_s"], s["descend"]["duration_s"])
     res = clean(res)

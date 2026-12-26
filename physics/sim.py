@@ -23,7 +23,8 @@ KL, CL = 6.0e4, 1.5e3          # leveller N m/rad, N m s/rad
 def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx, rcz, Ic,
          mu_, rux, ruz, Iu, fric, vcmd, acc, stop_t, stop_dec, lev_rate, lev_on, lev_fail_t,
          arm_on, arm_s, arm_w, arm_len, arm_r, arm_max, arm_rate, theta, mode, x_end, s_edge, s_flat,
-         tilt_max, lev_stop, lev_gain, lev_db, KA, CA, arm_fix, arm_slip):
+         tilt_max, lev_stop, lev_gain, lev_db, KA, CA, arm_fix, arm_slip,
+         v_edge, v_cross, look, settle, sen_lo, sen_hi, feet, f_seen):
     n = out.shape[0]
     y = y0.copy()               # x z phi psi  vx vz wphi wpsi
     H = nst * rise
@@ -35,7 +36,7 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
     W = np.zeros(6)             # drive, friction loss, contact loss, leveller, arm, spring energy
     rec = np.zeros((nstep // every + 1, 16))
     ir = 0
-    tdone = 0.0
+    tdone = theld = 0.0
     sgn = 1.0 if mode == 0 else -1.0
     for it in range(nstep):
         t = it * dt
@@ -119,7 +120,7 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
                 rear_x = min(rear_x, wx); front_x = max(front_x, wx)
         # landing arm foot (a free roller)
         Fa = 0.0
-        parm = 0.0
+        parm = pen_a = vn_a = 0.0
         if ext > 0.0:
             bx, bz = arm_s + arm_len * math.cos(ext), arm_w - arm_len * math.sin(ext)
             rx, rz = c * bx - s * bz, s * bx + c * bz - arm_r
@@ -129,6 +130,7 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
             if pen > 0.0 and hgt >= H - 1e-6:
                 vn = vz + wp * rx
                 Fa = max(0.0, KA * pen - CA * vn)
+                pen_a, vn_a = pen, vn
                 fz += Fa; tq += rx * Fa
                 spring += 0.5 * KA * pen * pen
         # ---- control ----
@@ -136,6 +138,14 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
         d_edge = cgx - xtop                               # CG past the top edge
         v_t = vcmd * sgn
         ext_v = 0.0
+        x_lo, x_hi = x + c * sen_lo, x + c * sen_hi       # edge sensors
+        if sgn > 0:
+            x_hi += look
+        else:
+            x_lo -= look
+        slow = x_lo <= 0.0 <= x_hi or x_lo <= xtop <= x_hi or (settle and 0.01 < ph < theta - 0.04)
+        if slow:
+            v_t = min(v_edge, vcmd) * sgn
         if arm_on:
             foot_x = x + c * (arm_s + arm_len * math.cos(ext)) - s * (arm_w - arm_len * math.sin(ext))
             if mode == 0:
@@ -144,11 +154,13 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
                 if phase == 1:                            # reach for the landing
                     v_t = 0.0
                     ext_v = arm_rate
-                    if Fa > 150.0 or ext >= arm_max:
+                    if Fa > 150.0 or (ext >= arm_max and not feet):
                         phase = 2
                 elif phase == 2:                          # carry the CG over the edge
-                    v_t = 0.4 * vcmd
+                    v_t = 0.0 if feet and Fa < f_seen else min(v_cross, vcmd)
                     ext_v = arm_rate * min(max((200.0 - Fa) / 200.0, -1.0), 1.0)
+                    if feet and ext >= arm_max and Fa < f_seen:
+                        phase = 8                         # out of reach: stay stopped
                     if d_edge > 0.03:
                         phase = 3
                 elif phase == 3:                          # lower
@@ -162,6 +174,8 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
                         phase = 4
                 elif phase == 4:
                     ext_v = -arm_rate * 2
+                elif phase >= 8:                          # a fault stops the tracks
+                    v_t = 0.0
             else:
                 if phase == 0 and d_edge < (0.03 + (s_flat - s_edge)):
                     phase = 1
@@ -171,7 +185,7 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
                     if ph > theta - 0.006 or ext >= arm_max:
                         phase = 2
                 elif phase == 2:                          # back the CG over the edge
-                    v_t = -0.5 * vcmd
+                    v_t = 0.0 if feet and Fa < f_seen and d_edge > 0.0 else -min(v_cross, vcmd)
                     ext_v = arm_rate * min(max((200.0 - Fa) / 200.0, -1.0), 1.0) if ph > theta - 0.006 else arm_rate
                     if d_edge < -0.12:
                         phase = 3
@@ -193,10 +207,18 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
             tdone += dt
             if tdone > 1.5:
                 break
+        # A latched stop: watch it settle, then end. The smoothed friction law creeps about
+        # 1 mm/s under load, which over minutes would move a machine that is really at rest.
+        if phase >= 8 or t > stop_t or (arm_fix > 0.0 and phase == 3):
+            theld += dt
+            if theld > 5.0:
+                break
         vb += min(max(v_t - vb, -dv), dv)
         ne = min(max(ext + ext_v * dt, 0.0), arm_max)
         if Fa > 0.0:                                      # work done by the arm drive
-            parm = Fa * arm_len * math.cos(ext - ph) * (ne - ext) / dt
+            u = arm_len * math.cos(ext - ph) * (ne - ext) / dt
+            parm = Fa * u
+            pcont += (KA * pen_a - Fa) * (vn_a - u)       # lost in the tyre
         ext = ne
         # leveller
         rel, wrel = ps_ - ph, wq - wp
@@ -255,13 +277,15 @@ COLS = ["t", "x", "z", "pitch", "deck", "belt", "arm", "arm_N", "contacts", "pul
 
 
 def simulate(p, direction="up", arm=True, leveller=True, stop_at=None, lev_fail_at=None,
-             tilt_stop=None, start=None, end=None, T=None, dt=5e-5, every=200, mu=None, arm_fix=0.0, arm_slip=0.0, arm_k=None, arm_c=None):
+             tilt_stop=None, start=None, end=None, T=None, dt=5e-5, every=200, mu=None, arm_fix=0.0, arm_slip=0.0, arm_k=None, arm_c=None,
+             feet=None):
     """Run one flight. direction 'up' drives front first up; 'down' reverses down.
 
     start/end are pivot x positions. stop_at (s) triggers the emergency stop.
     arm_fix (deg) stops the arms short at that swing and holds them there, so the
     machine drops onto them. arm_slip (deg) lets them give way by that much at 7
-    degrees of pitch while lowering, then holds.
+    degrees of pitch while lowering, then holds with the tracks stopped. feet=False switches off the interlock
+    that keeps the tracks stopped at the top edge until the feet report load.
     Returns a dict of time series (radians, SI).
     """
     th, d = pitch(p)
@@ -286,7 +310,7 @@ def simulate(p, direction="up", arm=True, leveller=True, stop_at=None, lev_fail_
     y0[0], y0[1] = x0, h0 + pw - 0.002
     s_e, _ = cg_on_slope(p, th)
     s_f, _ = cg_on_slope(p, 0.0)
-    T = T or (abs(x1 - x0) / math.cos(th) / dr["speed"] * 1.15 + 5 + (45 if arm else 5))
+    T = T or (abs(x1 - x0) / math.cos(th) / dr["speed"] * 1.15 + 45 + (90 if arm else 5))
     rec, W = _run(dt, int(T / dt), every, y0, o, off, n, nosings(p), st["rise"], st["going"],
                   st["steps"], ch["mass"], ch["s"] - ps, ch["w"] - pw, ch["inertia"], mu_, us, uw, Iu,
                   p["friction"]["cleat"] if mu is None else mu, dr["speed"], 0.2,
@@ -297,11 +321,21 @@ def simulate(p, direction="up", arm=True, leveller=True, stop_at=None, lev_fail_
                   math.radians(a["rate"]), th, 0 if up else 1, x1, s_e, s_f, math.radians(dk["max_tilt"]),
                   1e9 if tilt_stop is None else math.radians(tilt_stop),
                   p["leveller"]["gain"], math.radians(p["leveller"]["deadband"]),
-                  arm_k or a["stiffness"], arm_c or a["damping"], math.radians(arm_fix), math.radians(arm_slip))
+                  arm_k or a["stiffness"], arm_c or a["damping"], math.radians(arm_fix), math.radians(arm_slip),
+                  dr["edge_speed"], dr["cross_speed"], dr["edge_look"], bool(dr["slow_until_settled"]), dr["sensor_s"][0] - ps, dr["sensor_s"][1] - ps,
+                  bool(a["interlock"]) if feet is None else feet, a["load_seen"])
     out = {k: rec[:, i] for i, k in enumerate(COLS)}
     out["losses"] = W
     out["tipped"] = bool(np.max(np.abs(rec[-1, 3:5])) > 1.2)
     return out
+
+
+def edge_rates(p, r, after=1.0):
+    """Fastest pitching (deg/s) around the bottom edge and around the top edge."""
+    w = np.degrees(np.abs(np.gradient(r["pitch"], r["t"][1] - r["t"][0])))
+    mid = (p["stair"]["steps"] - 1) * p["stair"]["going"] / 2
+    k = r["t"] > after
+    return {"bottom": float(w[k & (r["cg_x"] < mid)].max(initial=0)), "top": float(w[k & (r["cg_x"] >= mid)].max(initial=0))}
 
 
 def summary(r, after=1.0):

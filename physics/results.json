@@ -1,101 +1,101 @@
 {
  "sizing": {
-  "weight_N": 2588.859,
+  "weight_N": 2654.586,
   "slope_deg": 37.2348,
   "spacing_m": 0.314,
   "friction_needed": 0.76,
-  "pull_gravity_N": 1566.4753,
-  "pull_total_N": 1773.584,
-  "drive_torque_total_Nm": 112.9773,
-  "belt_power_W": 177.3584,
-  "battery_power_W": 295.5973,
-  "brake_hold_one_side_Nm": 99.7845,
-  "leveller_moment_Nm": 316.208,
-  "leveller_force_N": 3069.9809
+  "pull_gravity_N": 1606.2456,
+  "pull_total_N": 1818.6125,
+  "drive_torque_total_Nm": 115.8456,
+  "belt_power_W": 181.8612,
+  "battery_power_W": 303.1021,
+  "brake_hold_one_side_Nm": 102.3178,
+  "leveller_moment_Nm": 318.3134,
+  "leveller_force_N": 3090.421
  },
  "slope": {
-  "s_cg": 0.4976,
-  "height": 0.5235,
+  "s_cg": 0.4979,
+  "height": 0.5144,
   "pitch_deg": 37.2348,
   "spacing": 0.314,
-  "down_deg": 12.9705,
-  "up_deg": 10.6757,
-  "down_best_deg": 25.6618,
+  "down_deg": 13.1704,
+  "up_deg": 10.8494,
+  "down_best_deg": 25.919,
   "contacts_min": 2
  },
  "slope_lean_down": {
-  "s_cg": 0.4976,
-  "height": 0.5235,
+  "s_cg": 0.4979,
+  "height": 0.5144,
   "pitch_deg": 37.2348,
   "spacing": 0.314,
-  "down_deg": 9.4158,
-  "up_deg": 15.5302,
-  "down_best_deg": 23.3071,
+  "down_deg": 9.66,
+  "up_deg": 15.671,
+  "down_best_deg": 23.608,
   "contacts_min": 2
  },
  "slope_lean_up": {
-  "s_cg": 0.4976,
-  "height": 0.5235,
+  "s_cg": 0.4979,
+  "height": 0.5144,
   "pitch_deg": 37.2348,
   "spacing": 0.314,
-  "down_deg": 16.4265,
-  "up_deg": 5.6614,
-  "down_best_deg": 27.9271,
+  "down_deg": 16.583,
+  "up_deg": 5.8676,
+  "down_best_deg": 28.1429,
   "contacts_min": 2
  },
  "deck_locked_level_with_chassis": {
-  "s_cg": 0.3366,
-  "height": 0.5494,
+  "s_cg": 0.341,
+  "height": 0.5392,
   "pitch_deg": 37.2348,
   "spacing": 0.314,
-  "down_deg": 1.8323,
-  "up_deg": 29.0294,
-  "down_best_deg": 19.5897,
+  "down_deg": 2.2132,
+  "up_deg": 29.1171,
+  "down_best_deg": 20.0086,
   "contacts_min": 2
  },
  "antitip": {
-  "margin_deg": 24.9604,
+  "margin_deg": 25.2176,
   "rock_first_deg": 4.5521
  },
  "topple": {
-  "down": 21.4402,
-  "up": 51.4625
+  "down": 21.6916,
+  "up": 52.3767
  },
  "topple_lean_down": {
-  "down": 18.6681,
-  "up": 54.6216
+  "down": 18.9652,
+  "up": 55.4358
  },
  "topple_lean_up": {
-  "down": 24.111,
-  "up": 47.7965
+  "down": 24.3186,
+  "up": 48.8262
  },
- "side_deg": 35.8452,
- "side_lean_deg": 32.1643,
+ "side_deg": 36.3573,
+ "side_lean_deg": 32.7468,
  "landing": {
-  "edge_s": 0.4976,
-  "cg_s_flat": 0.6691,
-  "cg_drop_m": 0.0861,
-  "energy_J": 222.7958,
-  "arm_angle_needed_deg": 59.5,
+  "edge_s": 0.4979,
+  "cg_s_flat": 0.6672,
+  "cg_drop_m": 0.0851,
+  "energy_J": 226.0032,
+  "arm_angle_needed_deg": 59.45,
   "arm_angle_available_deg": 65.0,
-  "arm_force_flat_N": 809.6091,
-  "foot_ahead_of_flat_cg_m": 0.3769
+  "arm_force_flat_N": 820.1466,
+  "foot_ahead_of_flat_cg_m": 0.3787
  },
  "landing_30mm_past": {
-  "edge_s": 0.4676,
-  "cg_s_flat": 0.6691,
-  "cg_drop_m": 0.1042,
-  "energy_J": 269.79,
-  "arm_angle_needed_deg": 62.55,
+  "edge_s": 0.4679,
+  "cg_s_flat": 0.6672,
+  "cg_drop_m": 0.1033,
+  "energy_J": 274.1906,
+  "arm_angle_needed_deg": 62.5,
   "arm_angle_available_deg": 65.0,
-  "arm_force_flat_N": 901.8994,
-  "foot_ahead_of_flat_cg_m": 0.3769
+  "arm_force_flat_N": 915.3532,
+  "foot_ahead_of_flat_cg_m": 0.3787
  },
  "concepts": [
   {
    "concept": "Levelling tracks",
-   "machine_kg": 143.9,
-   "lift_Wh": 1.8218,
+   "machine_kg": 150.6,
+   "lift_Wh": 1.868,
    "min_supports_along_slope": 2,
    "vertical_ripple_m": 0.0
   },
@@ -130,512 +130,836 @@
  "scenarios": {
   "climb": {
    "tipped": false,
-   "max_pitch_deg": 37.5015,
-   "min_pitch_deg": -0.054,
-   "max_pitch_rate_deg_s": 7.5775,
-   "max_deck_tilt_deg": 1.9894,
-   "max_deck_rate_deg_s": 7.5153,
-   "peak_contact_N": 7181.808,
-   "peak_pull_N": 2101.5417,
-   "peak_arm_N": 885.1152,
+   "max_pitch_deg": 37.4453,
+   "min_pitch_deg": -0.0542,
+   "max_pitch_rate_deg_s": 3.3963,
+   "max_deck_tilt_deg": 0.8545,
+   "max_deck_rate_deg_s": 3.5354,
+   "peak_contact_N": 7291.3745,
+   "peak_pull_N": 2159.6454,
+   "peak_arm_N": 870.571,
    "end_x": 2.575,
-   "energy_error_J": 85.5844,
-   "drive_J": 4368.8349,
-   "duration_s": 64.36,
+   "energy_error_J": 94.8539,
+   "drive_J": 4522.3948,
+   "duration_s": 121.08,
+   "edge_rate_deg_s": {
+    "bottom": 2.948,
+    "top": 3.3963
+   },
    "finished": true
   },
   "descend": {
    "tipped": false,
-   "max_pitch_deg": 37.4882,
-   "min_pitch_deg": -0.0703,
-   "max_pitch_rate_deg_s": 9.8909,
-   "max_deck_tilt_deg": 2.3348,
-   "max_deck_rate_deg_s": 8.5237,
-   "peak_contact_N": 4614.1342,
-   "peak_pull_N": 1804.618,
-   "peak_arm_N": 898.05,
+   "max_pitch_deg": 37.4334,
+   "min_pitch_deg": -0.064,
+   "max_pitch_rate_deg_s": 5.5319,
+   "max_deck_tilt_deg": 1.0199,
+   "max_deck_rate_deg_s": 4.6077,
+   "peak_contact_N": 4391.6851,
+   "peak_pull_N": 1804.8095,
+   "peak_arm_N": 911.2241,
    "end_x": -0.825,
-   "energy_error_J": -20.3446,
-   "drive_J": -3687.9772,
-   "duration_s": 59.52,
+   "energy_error_J": -21.9699,
+   "drive_J": -3800.4488,
+   "duration_s": 109.46,
+   "edge_rate_deg_s": {
+    "bottom": 5.5319,
+    "top": 3.2707
+   },
    "finished": true
   },
   "climb, landing arms not used": {
    "tipped": true,
-   "max_pitch_deg": 37.5015,
-   "min_pitch_deg": -64.2849,
-   "max_pitch_rate_deg_s": 126.0401,
-   "max_deck_tilt_deg": 90.9289,
-   "max_deck_rate_deg_s": 137.0251,
-   "peak_contact_N": 27131.67,
-   "peak_pull_N": 32456.0438,
+   "max_pitch_deg": 37.4453,
+   "min_pitch_deg": -65.5992,
+   "max_pitch_rate_deg_s": 117.7271,
+   "max_deck_tilt_deg": 90.9043,
+   "max_deck_rate_deg_s": 128.2667,
+   "peak_contact_N": 16726.2504,
+   "peak_pull_N": 17893.6408,
    "peak_arm_N": 0.0,
-   "end_x": 2.5209,
-   "energy_error_J": 83.874,
-   "drive_J": 4440.5455,
-   "duration_s": 35.66,
+   "end_x": 2.4419,
+   "energy_error_J": 90.908,
+   "drive_J": 4498.6049,
+   "duration_s": 65.07,
+   "edge_rate_deg_s": {
+    "bottom": 2.948,
+    "top": 117.7271
+   },
    "finished": false
   },
   "descend, landing arms not used": {
-   "tipped": true,
-   "max_pitch_deg": 91.1962,
-   "min_pitch_deg": -0.0559,
-   "max_pitch_rate_deg_s": 134.8374,
-   "max_deck_tilt_deg": 72.9179,
-   "max_deck_rate_deg_s": 136.4601,
-   "peak_contact_N": 37000.0676,
-   "peak_pull_N": 44400.0812,
+   "tipped": false,
+   "max_pitch_deg": 54.0249,
+   "min_pitch_deg": -0.064,
+   "max_pitch_rate_deg_s": 121.2566,
+   "max_deck_tilt_deg": 43.0867,
+   "max_deck_rate_deg_s": 123.1436,
+   "peak_contact_N": 8030.2752,
+   "peak_pull_N": 6834.9912,
    "peak_arm_N": 0.0,
-   "end_x": 0.6913,
-   "energy_error_J": 1.7239,
-   "drive_J": -158.2,
-   "duration_s": 11.55,
-   "finished": false
+   "end_x": -0.825,
+   "energy_error_J": -39.9324,
+   "drive_J": -3309.8457,
+   "duration_s": 74.71,
+   "edge_rate_deg_s": {
+    "bottom": 5.565,
+    "top": 121.2566
+   },
+   "finished": true
   },
   "climb, rider leaning downhill": {
    "tipped": false,
-   "max_pitch_deg": 37.6074,
+   "max_pitch_deg": 37.5173,
    "min_pitch_deg": -0.0447,
-   "max_pitch_rate_deg_s": 7.2667,
-   "max_deck_tilt_deg": 2.0285,
-   "max_deck_rate_deg_s": 7.7278,
-   "peak_contact_N": 7885.3271,
-   "peak_pull_N": 2063.338,
-   "peak_arm_N": 850.9464,
+   "max_pitch_rate_deg_s": 3.1436,
+   "max_deck_tilt_deg": 0.8543,
+   "max_deck_rate_deg_s": 3.5697,
+   "peak_contact_N": 8128.2051,
+   "peak_pull_N": 2121.8998,
+   "peak_arm_N": 839.1114,
    "end_x": 2.575,
-   "energy_error_J": 91.0359,
-   "drive_J": 4403.3421,
-   "duration_s": 66.35,
+   "energy_error_J": 98.4119,
+   "drive_J": 4558.2261,
+   "duration_s": 124.45,
+   "edge_rate_deg_s": {
+    "bottom": 3.1436,
+    "top": 3.0271
+   },
    "finished": true
   },
   "climb, rider leaning uphill": {
    "tipped": false,
-   "max_pitch_deg": 37.4221,
-   "min_pitch_deg": -0.0642,
-   "max_pitch_rate_deg_s": 8.3028,
-   "max_deck_tilt_deg": 2.0033,
-   "max_deck_rate_deg_s": 7.4149,
-   "peak_contact_N": 6364.4724,
-   "peak_pull_N": 2238.2003,
-   "peak_arm_N": 924.9618,
+   "max_pitch_deg": 37.3661,
+   "min_pitch_deg": -0.064,
+   "max_pitch_rate_deg_s": 4.3988,
+   "max_deck_tilt_deg": 0.8654,
+   "max_deck_rate_deg_s": 6.1115,
+   "peak_contact_N": 6903.9924,
+   "peak_pull_N": 2198.3049,
+   "peak_arm_N": 907.4944,
    "end_x": 2.575,
-   "energy_error_J": 80.1735,
-   "drive_J": 4337.5735,
-   "duration_s": 62.41,
+   "energy_error_J": 91.8226,
+   "drive_J": 4488.4305,
+   "duration_s": 117.77,
+   "edge_rate_deg_s": {
+    "bottom": 4.3402,
+    "top": 4.3988
+   },
    "finished": true
   },
   "descend, rider leaning downhill": {
    "tipped": false,
-   "max_pitch_deg": 37.7481,
-   "min_pitch_deg": -0.058,
-   "max_pitch_rate_deg_s": 9.8057,
-   "max_deck_tilt_deg": 2.3314,
-   "max_deck_rate_deg_s": 8.0805,
-   "peak_contact_N": 4532.977,
-   "peak_pull_N": 1894.8659,
-   "peak_arm_N": 859.0235,
+   "max_pitch_deg": 37.6263,
+   "min_pitch_deg": -0.0528,
+   "max_pitch_rate_deg_s": 5.5588,
+   "max_deck_tilt_deg": 1.0164,
+   "max_deck_rate_deg_s": 4.6849,
+   "peak_contact_N": 4267.6055,
+   "peak_pull_N": 1828.7031,
+   "peak_arm_N": 880.5671,
    "end_x": -0.825,
-   "energy_error_J": -18.1659,
-   "drive_J": -3728.7232,
-   "duration_s": 61.21,
+   "energy_error_J": -19.8326,
+   "drive_J": -3826.0286,
+   "duration_s": 111.77,
+   "edge_rate_deg_s": {
+    "bottom": 5.5588,
+    "top": 4.0751
+   },
    "finished": true
   },
   "descend, rider leaning uphill": {
    "tipped": false,
-   "max_pitch_deg": 37.4263,
-   "min_pitch_deg": -0.0843,
-   "max_pitch_rate_deg_s": 9.9769,
-   "max_deck_tilt_deg": 2.3394,
-   "max_deck_rate_deg_s": 9.0194,
-   "peak_contact_N": 4725.0358,
-   "peak_pull_N": 1878.1967,
-   "peak_arm_N": 932.7264,
+   "max_pitch_deg": 37.3714,
+   "min_pitch_deg": -0.0757,
+   "max_pitch_rate_deg_s": 5.6381,
+   "max_deck_tilt_deg": 1.0244,
+   "max_deck_rate_deg_s": 5.003,
+   "peak_contact_N": 4501.411,
+   "peak_pull_N": 1836.2795,
+   "peak_arm_N": 970.918,
    "end_x": -0.825,
-   "energy_error_J": -22.4756,
-   "drive_J": -3678.4145,
-   "duration_s": 57.97,
+   "energy_error_J": -24.4835,
+   "drive_J": -3787.2607,
+   "duration_s": 106.98,
+   "edge_rate_deg_s": {
+    "bottom": 5.6381,
+    "top": 4.3097
+   },
    "finished": true
   },
   "climb, 45 kg rider": {
    "tipped": false,
-   "max_pitch_deg": 37.4296,
-   "min_pitch_deg": -0.0375,
-   "max_pitch_rate_deg_s": 7.9813,
-   "max_deck_tilt_deg": 1.9335,
-   "max_deck_rate_deg_s": 7.1075,
-   "peak_contact_N": 4415.8144,
-   "peak_pull_N": 1500.1653,
-   "peak_arm_N": 587.3113,
+   "max_pitch_deg": 37.3944,
+   "min_pitch_deg": -0.0381,
+   "max_pitch_rate_deg_s": 3.9157,
+   "max_deck_tilt_deg": 0.8268,
+   "max_deck_rate_deg_s": 3.5862,
+   "peak_contact_N": 4832.7046,
+   "peak_pull_N": 1556.4914,
+   "peak_arm_N": 582.656,
    "end_x": 2.575,
-   "energy_error_J": 37.4945,
-   "drive_J": 3140.1085,
-   "duration_s": 64.99,
+   "energy_error_J": 45.6571,
+   "drive_J": 3280.0004,
+   "duration_s": 122.27,
+   "edge_rate_deg_s": {
+    "bottom": 2.9133,
+    "top": 3.9157
+   },
    "finished": true
   },
   "descend, 45 kg rider": {
    "tipped": false,
-   "max_pitch_deg": 37.5959,
-   "min_pitch_deg": -0.0494,
-   "max_pitch_rate_deg_s": 9.4941,
-   "max_deck_tilt_deg": 2.329,
-   "max_deck_rate_deg_s": 7.7658,
-   "peak_contact_N": 3608.9767,
-   "peak_pull_N": 1306.8902,
-   "peak_arm_N": 626.5572,
+   "max_pitch_deg": 37.4826,
+   "min_pitch_deg": -0.0454,
+   "max_pitch_rate_deg_s": 5.7711,
+   "max_deck_tilt_deg": 1.0159,
+   "max_deck_rate_deg_s": 4.0879,
+   "peak_contact_N": 3279.4681,
+   "peak_pull_N": 1293.1614,
+   "peak_arm_N": 605.4128,
    "end_x": -0.825,
-   "energy_error_J": -10.3491,
-   "drive_J": -2630.6022,
-   "duration_s": 59.73,
+   "energy_error_J": -11.2152,
+   "drive_J": -2740.4058,
+   "duration_s": 109.71,
+   "edge_rate_deg_s": {
+    "bottom": 5.7711,
+    "top": 2.9723
+   },
    "finished": true
   },
   "climb, leveller dead, no interlock": {
    "tipped": false,
-   "max_pitch_deg": 38.2235,
-   "min_pitch_deg": -0.0526,
-   "max_pitch_rate_deg_s": 28.6306,
-   "max_deck_tilt_deg": 38.7,
-   "max_deck_rate_deg_s": 29.8485,
-   "peak_contact_N": 8437.0429,
-   "peak_pull_N": 2539.4467,
-   "peak_arm_N": 1664.3385,
-   "end_x": 2.575,
-   "energy_error_J": 83.9578,
-   "drive_J": 4551.5732,
-   "duration_s": 67.06,
-   "finished": true
+   "max_pitch_deg": 38.0827,
+   "min_pitch_deg": -0.0529,
+   "max_pitch_rate_deg_s": 3.641,
+   "max_deck_tilt_deg": 38.5466,
+   "max_deck_rate_deg_s": 4.3383,
+   "peak_contact_N": 8636.4974,
+   "peak_pull_N": 2087.6144,
+   "peak_arm_N": 203.0794,
+   "end_x": 1.8674,
+   "energy_error_J": 101.6994,
+   "drive_J": 4518.5989,
+   "duration_s": 94.32,
+   "edge_rate_deg_s": {
+    "bottom": 3.641,
+    "top": 3.4606
+   },
+   "finished": false
   },
   "climb, leveller dead, stop at 5 deg": {
    "tipped": false,
-   "max_pitch_deg": 5.4343,
-   "min_pitch_deg": -0.0497,
-   "max_pitch_rate_deg_s": 4.7804,
-   "max_deck_tilt_deg": 5.5922,
-   "max_deck_rate_deg_s": 5.9883,
-   "peak_contact_N": 4565.6068,
-   "peak_pull_N": 1978.4975,
+   "max_pitch_deg": 4.9625,
+   "min_pitch_deg": -0.0529,
+   "max_pitch_rate_deg_s": 2.3588,
+   "max_deck_tilt_deg": 5.1178,
+   "max_deck_rate_deg_s": 4.3383,
+   "peak_contact_N": 4754.8503,
+   "peak_pull_N": 2016.865,
    "peak_arm_N": 0.0,
-   "end_x": -0.3161,
-   "energy_error_J": 11.098,
-   "drive_J": 209.9526,
-   "duration_s": 97.66,
+   "end_x": -0.2678,
+   "energy_error_J": 11.7748,
+   "drive_J": 192.7006,
+   "duration_s": 12.57,
+   "edge_rate_deg_s": {
+    "bottom": 2.3588,
+    "top": 0.0
+   },
    "finished": false
   },
   "climb, leveller jams mid-flight, no interlock": {
    "tipped": false,
-   "max_pitch_deg": 37.5015,
+   "max_pitch_deg": 37.4453,
    "min_pitch_deg": -0.0914,
-   "max_pitch_rate_deg_s": 7.4936,
-   "max_deck_tilt_deg": 37.6525,
-   "max_deck_rate_deg_s": 8.4409,
-   "peak_contact_N": 7181.808,
-   "peak_pull_N": 2101.5417,
-   "peak_arm_N": 1524.9215,
+   "max_pitch_rate_deg_s": 3.409,
+   "max_deck_tilt_deg": 37.6686,
+   "max_deck_rate_deg_s": 4.0817,
+   "peak_contact_N": 7291.3745,
+   "peak_pull_N": 2159.6454,
+   "peak_arm_N": 1524.2256,
    "end_x": 2.575,
-   "energy_error_J": 84.4686,
-   "drive_J": 4361.7031,
-   "duration_s": 62.59,
+   "energy_error_J": 94.0477,
+   "drive_J": 4514.588,
+   "duration_s": 118.05,
+   "edge_rate_deg_s": {
+    "bottom": 2.948,
+    "top": 3.409
+   },
    "finished": true
   },
   "climb, leveller jams mid-flight, stop at 5 deg": {
    "tipped": false,
-   "max_pitch_deg": 37.5015,
-   "min_pitch_deg": -0.0497,
-   "max_pitch_rate_deg_s": 7.4936,
-   "max_deck_tilt_deg": 5.308,
-   "max_deck_rate_deg_s": 8.4409,
-   "peak_contact_N": 7181.808,
-   "peak_pull_N": 2101.5417,
-   "peak_arm_N": 542.854,
-   "end_x": 1.7864,
-   "energy_error_J": 84.8748,
-   "drive_J": 4361.9058,
-   "duration_s": 97.66,
+   "max_pitch_deg": 37.4453,
+   "min_pitch_deg": -0.0529,
+   "max_pitch_rate_deg_s": 3.409,
+   "max_deck_tilt_deg": 5.1239,
+   "max_deck_rate_deg_s": 4.0817,
+   "peak_contact_N": 7291.3745,
+   "peak_pull_N": 2159.6454,
+   "peak_arm_N": 554.1085,
+   "end_x": 1.8632,
+   "energy_error_J": 93.8917,
+   "drive_J": 4514.7831,
+   "duration_s": 94.1,
+   "edge_rate_deg_s": {
+    "bottom": 2.948,
+    "top": 3.409
+   },
    "finished": false
   },
   "climb, grip 0.9": {
    "tipped": false,
-   "max_pitch_deg": 37.4974,
-   "min_pitch_deg": -0.0545,
-   "max_pitch_rate_deg_s": 7.4836,
-   "max_deck_tilt_deg": 1.9488,
-   "max_deck_rate_deg_s": 7.2764,
-   "peak_contact_N": 4107.4663,
-   "peak_pull_N": 1869.5372,
-   "peak_arm_N": 878.1034,
+   "max_pitch_deg": 37.4386,
+   "min_pitch_deg": -0.0543,
+   "max_pitch_rate_deg_s": 3.4159,
+   "max_deck_tilt_deg": 0.826,
+   "max_deck_rate_deg_s": 3.7975,
+   "peak_contact_N": 4583.635,
+   "peak_pull_N": 1909.9774,
+   "peak_arm_N": 857.2859,
    "end_x": 2.575,
-   "energy_error_J": 49.1114,
-   "drive_J": 4376.2587,
-   "duration_s": 64.91,
+   "energy_error_J": 60.111,
+   "drive_J": 4587.9748,
+   "duration_s": 123.99,
+   "edge_rate_deg_s": {
+    "bottom": 2.9303,
+    "top": 3.4159
+   },
    "finished": true
   },
   "climb, grip 0.7": {
    "tipped": false,
-   "max_pitch_deg": 37.418,
-   "min_pitch_deg": -0.0497,
-   "max_pitch_rate_deg_s": 7.1096,
-   "max_deck_tilt_deg": 1.8898,
-   "max_deck_rate_deg_s": 6.8195,
-   "peak_contact_N": 3430.6946,
-   "peak_pull_N": 1923.6513,
+   "max_pitch_deg": 37.3886,
+   "min_pitch_deg": -0.0529,
+   "max_pitch_rate_deg_s": 2.8769,
+   "max_deck_tilt_deg": 0.7967,
+   "max_deck_rate_deg_s": 2.6782,
+   "peak_contact_N": 3758.5839,
+   "peak_pull_N": 2027.6892,
    "peak_arm_N": 0.0,
-   "end_x": 0.2356,
-   "energy_error_J": 38.1664,
-   "drive_J": 13639.4819,
-   "duration_s": 97.66,
+   "end_x": 0.2357,
+   "energy_error_J": 48.4298,
+   "drive_J": 10578.0114,
+   "duration_s": 182.66,
+   "edge_rate_deg_s": {
+    "bottom": 2.8769,
+    "top": 0.0
+   },
    "finished": false
   },
   "descend, grip 0.7": {
    "tipped": false,
-   "max_pitch_deg": 48.294,
-   "min_pitch_deg": -0.0691,
-   "max_pitch_rate_deg_s": 36.8528,
-   "max_deck_tilt_deg": 6.6332,
-   "max_deck_rate_deg_s": 43.2093,
-   "peak_contact_N": 9916.3714,
-   "peak_pull_N": 6941.46,
-   "peak_arm_N": 2500.8518,
+   "max_pitch_deg": 48.9434,
+   "min_pitch_deg": -0.0618,
+   "max_pitch_rate_deg_s": 34.4617,
+   "max_deck_tilt_deg": 11.83,
+   "max_deck_rate_deg_s": 41.3443,
+   "peak_contact_N": 10603.4672,
+   "peak_pull_N": 7422.427,
+   "peak_arm_N": 4046.1841,
    "end_x": -0.825,
-   "energy_error_J": -66.0244,
-   "drive_J": -1030.7306,
-   "duration_s": 41.27,
+   "energy_error_J": -38.774,
+   "drive_J": -848.0007,
+   "duration_s": 74.04,
+   "edge_rate_deg_s": {
+    "bottom": 15.7517,
+    "top": 34.4617
+   },
    "finished": true
   },
   "climb, stop while the arms lower": {
    "tipped": false,
-   "max_pitch_deg": 37.5015,
-   "min_pitch_deg": -0.0497,
-   "max_pitch_rate_deg_s": 7.5775,
-   "max_deck_tilt_deg": 1.9894,
-   "max_deck_rate_deg_s": 7.5153,
-   "peak_contact_N": 7181.808,
-   "peak_pull_N": 2101.5417,
-   "peak_arm_N": 729.6329,
-   "end_x": 1.9121,
-   "energy_error_J": 84.4324,
-   "drive_J": 4367.8923,
-   "duration_s": 97.66,
+   "max_pitch_deg": 37.4453,
+   "min_pitch_deg": -0.0529,
+   "max_pitch_rate_deg_s": 3.3963,
+   "max_deck_tilt_deg": 0.8545,
+   "max_deck_rate_deg_s": 3.5354,
+   "peak_contact_N": 7291.3745,
+   "peak_pull_N": 2159.6454,
+   "peak_arm_N": 715.8351,
+   "end_x": 1.9422,
+   "energy_error_J": 93.9228,
+   "drive_J": 4521.3107,
+   "duration_s": 100.11,
+   "edge_rate_deg_s": {
+    "bottom": 2.948,
+    "top": 3.3963
+   },
    "finished": false
   },
   "descend, stop while the arms lift": {
    "tipped": false,
-   "max_pitch_deg": 15.9145,
-   "min_pitch_deg": -0.0559,
-   "max_pitch_rate_deg_s": 4.5758,
-   "max_deck_tilt_deg": 1.1872,
-   "max_deck_rate_deg_s": 5.0182,
-   "peak_contact_N": 2655.9786,
-   "peak_pull_N": 634.1791,
-   "peak_arm_N": 898.05,
-   "end_x": 1.9203,
-   "energy_error_J": -0.7438,
-   "drive_J": -1.015,
-   "duration_s": 101.27,
+   "max_pitch_deg": 15.0881,
+   "min_pitch_deg": -0.0562,
+   "max_pitch_rate_deg_s": 2.1137,
+   "max_deck_tilt_deg": 0.6845,
+   "max_deck_rate_deg_s": 3.2573,
+   "peak_contact_N": 2717.5764,
+   "peak_pull_N": 632.9387,
+   "peak_arm_N": 911.2241,
+   "end_x": 1.9807,
+   "energy_error_J": -0.3766,
+   "drive_J": -0.9299,
+   "duration_s": 30.88,
+   "edge_rate_deg_s": {
+    "bottom": 0.0,
+    "top": 2.1137
+   },
    "finished": false
   },
   "climb 150x300 stair, rider leaning uphill": {
    "tipped": false,
-   "max_pitch_deg": 26.5762,
-   "min_pitch_deg": -0.0641,
-   "max_pitch_rate_deg_s": 10.5365,
-   "max_deck_tilt_deg": 1.7772,
-   "max_deck_rate_deg_s": 12.2798,
-   "peak_contact_N": 4836.3069,
-   "peak_pull_N": 2034.5188,
-   "peak_arm_N": 741.4897,
+   "max_pitch_deg": 26.5754,
+   "min_pitch_deg": -0.064,
+   "max_pitch_rate_deg_s": 4.6464,
+   "max_deck_tilt_deg": 0.8807,
+   "max_deck_rate_deg_s": 5.4321,
+   "peak_contact_N": 5499.8388,
+   "peak_pull_N": 2089.8429,
+   "peak_arm_N": 718.5798,
    "end_x": 2.925,
-   "energy_error_J": 67.2813,
-   "drive_J": 3329.5204,
-   "duration_s": 57.77,
+   "energy_error_J": 77.0219,
+   "drive_J": 3414.2627,
+   "duration_s": 107.06,
+   "edge_rate_deg_s": {
+    "bottom": 4.5732,
+    "top": 4.6464
+   },
+   "finished": true
+  },
+  "climb 38 deg stair": {
+   "tipped": false,
+   "max_pitch_deg": 38.2352,
+   "min_pitch_deg": -0.0543,
+   "max_pitch_rate_deg_s": 3.4318,
+   "max_deck_tilt_deg": 0.8965,
+   "max_deck_rate_deg_s": 4.2838,
+   "peak_contact_N": 7661.8183,
+   "peak_pull_N": 2176.6919,
+   "peak_arm_N": 884.7993,
+   "end_x": 2.575,
+   "energy_error_J": 96.6826,
+   "drive_J": 4663.845,
+   "duration_s": 122.42,
+   "edge_rate_deg_s": {
+    "bottom": 3.4311,
+    "top": 3.4318
+   },
+   "finished": true
+  },
+  "descend 38 deg stair": {
+   "tipped": false,
+   "max_pitch_deg": 38.2164,
+   "min_pitch_deg": -0.065,
+   "max_pitch_rate_deg_s": 5.9367,
+   "max_deck_tilt_deg": 1.0774,
+   "max_deck_rate_deg_s": 5.0005,
+   "peak_contact_N": 4477.1579,
+   "peak_pull_N": 1765.4964,
+   "peak_arm_N": 927.2901,
+   "end_x": -0.825,
+   "energy_error_J": -18.6941,
+   "drive_J": -3912.1697,
+   "duration_s": 110.37,
+   "edge_rate_deg_s": {
+    "bottom": 5.9367,
+    "top": 3.8193
+   },
    "finished": true
   },
   "climb 220x220 stair (45 deg)": {
    "tipped": false,
-   "max_pitch_deg": 45.3962,
-   "min_pitch_deg": -0.0544,
-   "max_pitch_rate_deg_s": 38.7239,
-   "max_deck_tilt_deg": 8.2784,
-   "max_deck_rate_deg_s": 34.5466,
-   "peak_contact_N": 8910.2924,
-   "peak_pull_N": 2936.3936,
-   "peak_arm_N": 2499.6418,
+   "max_pitch_deg": 45.7882,
+   "min_pitch_deg": -0.0529,
+   "max_pitch_rate_deg_s": 3.3643,
+   "max_deck_tilt_deg": 8.4751,
+   "max_deck_rate_deg_s": 4.3548,
+   "peak_contact_N": 8795.4826,
+   "peak_pull_N": 3315.4695,
+   "peak_arm_N": 520.2938,
+   "end_x": 1.5247,
+   "energy_error_J": 142.3341,
+   "drive_J": 5259.4539,
+   "duration_s": 93.44,
+   "edge_rate_deg_s": {
+    "bottom": 3.3643,
+    "top": 1.8771
+   },
+   "finished": false
+  },
+  "climb 220x220 stair (45 deg), foot interlock off": {
+   "tipped": false,
+   "max_pitch_deg": 45.3777,
+   "min_pitch_deg": -0.0542,
+   "max_pitch_rate_deg_s": 36.5606,
+   "max_deck_tilt_deg": 8.0624,
+   "max_deck_rate_deg_s": 34.3477,
+   "peak_contact_N": 8795.4826,
+   "peak_pull_N": 3315.4695,
+   "peak_arm_N": 3594.9313,
    "end_x": 2.365,
-   "energy_error_J": 116.6268,
-   "drive_J": 5254.1221,
-   "duration_s": 66.79,
+   "energy_error_J": 143.3093,
+   "drive_J": 5526.3372,
+   "duration_s": 127.91,
+   "edge_rate_deg_s": {
+    "bottom": 3.3643,
+    "top": 36.5606
+   },
    "finished": true
   }
  },
- "slide_speed_m_s": 0.5073,
- "gentle_stair_rock_deg": 0.9393,
+ "slide_speed_m_s": 0.5006,
+ "gentle_stair_rock_deg": 0.9893,
  "one_arm_catch": {
   "simulated": [
    {
     "case": "stops short at the edge",
     "deg": 4.0,
-    "stiffness_N_m": 100000.0,
-    "peak_N": 1568.8746,
-    "pitch_at_peak_deg": 31.8652,
-    "gap_mm": 24.228,
-    "yield_factor": 2.2946,
-    "tipped": false
-   },
-   {
-    "case": "stops short at the edge",
-    "deg": 8.0,
-    "stiffness_N_m": 100000.0,
-    "peak_N": 2011.1687,
-    "pitch_at_peak_deg": 28.1332,
-    "gap_mm": 48.4559,
-    "yield_factor": 1.79,
-    "tipped": false
-   },
-   {
-    "case": "gives way while lowering",
-    "deg": 1.0,
-    "stiffness_N_m": 100000.0,
-    "peak_N": 1368.1163,
-    "pitch_at_peak_deg": 4.0443,
-    "gap_mm": 6.4795,
-    "yield_factor": 2.6314,
-    "tipped": false
-   },
-   {
-    "case": "gives way while lowering",
-    "deg": 3.0,
-    "stiffness_N_m": 100000.0,
-    "peak_N": 1898.0747,
-    "pitch_at_peak_deg": 3.5022,
-    "gap_mm": 19.4386,
-    "yield_factor": 1.8967,
+    "foot_interlock": false,
+    "stiffness_N_m": 150000.0,
+    "peak_N": 339.3006,
+    "pitch_at_peak_deg": 34.3434,
+    "gap_mm": 24.2366,
+    "stopped_before_edge": false,
+    "yield_factor": 18.3024,
     "tipped": false
    },
    {
     "case": "stops short at the edge",
     "deg": 4.0,
-    "stiffness_N_m": 200000.0,
-    "peak_N": 1861.7556,
-    "pitch_at_peak_deg": 32.9526,
-    "gap_mm": 24.228,
-    "yield_factor": 1.9337,
+    "foot_interlock": true,
+    "stiffness_N_m": 150000.0,
+    "peak_N": 173.4571,
+    "pitch_at_peak_deg": 36.691,
+    "gap_mm": 24.2366,
+    "stopped_before_edge": true,
+    "yield_factor": 35.8014,
     "tipped": false
    },
    {
     "case": "stops short at the edge",
     "deg": 8.0,
-    "stiffness_N_m": 200000.0,
-    "peak_N": 2236.1256,
-    "pitch_at_peak_deg": 29.3586,
-    "gap_mm": 48.4559,
-    "yield_factor": 1.6099,
+    "foot_interlock": false,
+    "stiffness_N_m": 150000.0,
+    "peak_N": 1985.4738,
+    "pitch_at_peak_deg": 29.7741,
+    "gap_mm": 48.4732,
+    "stopped_before_edge": false,
+    "yield_factor": 3.1277,
+    "tipped": false
+   },
+   {
+    "case": "stops short at the edge",
+    "deg": 8.0,
+    "foot_interlock": true,
+    "stiffness_N_m": 150000.0,
+    "peak_N": 185.8005,
+    "pitch_at_peak_deg": 36.9996,
+    "gap_mm": 48.4732,
+    "stopped_before_edge": true,
+    "yield_factor": 33.4229,
     "tipped": false
    },
    {
     "case": "gives way while lowering",
     "deg": 1.0,
-    "stiffness_N_m": 200000.0,
-    "peak_N": 1308.3311,
-    "pitch_at_peak_deg": 4.3791,
+    "foot_interlock": true,
+    "stiffness_N_m": 150000.0,
+    "peak_N": 1323.7142,
+    "pitch_at_peak_deg": 5.6735,
     "gap_mm": 6.4795,
-    "yield_factor": 2.7516,
+    "stopped_before_edge": false,
+    "yield_factor": 4.6913,
     "tipped": false
    },
    {
     "case": "gives way while lowering",
     "deg": 3.0,
-    "stiffness_N_m": 200000.0,
-    "peak_N": 2056.3261,
-    "pitch_at_peak_deg": 3.9079,
+    "foot_interlock": true,
+    "stiffness_N_m": 150000.0,
+    "peak_N": 2095.6964,
+    "pitch_at_peak_deg": 3.619,
     "gap_mm": 19.4386,
-    "yield_factor": 1.7507,
+    "stopped_before_edge": false,
+    "yield_factor": 2.9632,
+    "tipped": false
+   },
+   {
+    "case": "lugs slip while descending",
+    "stiffness_N_m": 150000.0,
+    "peak_N": 2767.5845,
+    "yield_factor": 2.2438,
+    "tipped": false
+   },
+   {
+    "case": "45 deg stair, interlock off",
+    "stiffness_N_m": 150000.0,
+    "peak_N": 2730.524,
+    "yield_factor": 2.2743,
+    "tipped": false
+   },
+   {
+    "case": "leveller dead, both interlocks off",
+    "stiffness_N_m": 150000.0,
+    "peak_N": 1376.0695,
+    "yield_factor": 4.5129,
+    "tipped": false
+   },
+   {
+    "case": "leveller jams, interlock off",
+    "stiffness_N_m": 150000.0,
+    "peak_N": 1527.198,
+    "yield_factor": 4.0663,
     "tipped": false
    },
    {
     "case": "stops short at the edge",
     "deg": 4.0,
-    "stiffness_N_m": 400000.0,
-    "peak_N": 947.2192,
-    "pitch_at_peak_deg": 33.4306,
-    "gap_mm": 24.228,
-    "yield_factor": 3.8006,
+    "foot_interlock": false,
+    "stiffness_N_m": 250000.0,
+    "peak_N": 362.8035,
+    "pitch_at_peak_deg": 33.6159,
+    "gap_mm": 24.2366,
+    "stopped_before_edge": false,
+    "yield_factor": 17.1167,
+    "tipped": false
+   },
+   {
+    "case": "stops short at the edge",
+    "deg": 4.0,
+    "foot_interlock": true,
+    "stiffness_N_m": 250000.0,
+    "peak_N": 193.1436,
+    "pitch_at_peak_deg": 36.7245,
+    "gap_mm": 24.2366,
+    "stopped_before_edge": true,
+    "yield_factor": 32.1522,
     "tipped": false
    },
    {
     "case": "stops short at the edge",
     "deg": 8.0,
-    "stiffness_N_m": 400000.0,
-    "peak_N": 2208.1963,
-    "pitch_at_peak_deg": 29.6732,
-    "gap_mm": 48.4559,
-    "yield_factor": 1.6303,
+    "foot_interlock": false,
+    "stiffness_N_m": 250000.0,
+    "peak_N": 2163.0142,
+    "pitch_at_peak_deg": 30.3402,
+    "gap_mm": 48.4732,
+    "stopped_before_edge": false,
+    "yield_factor": 2.871,
+    "tipped": false
+   },
+   {
+    "case": "stops short at the edge",
+    "deg": 8.0,
+    "foot_interlock": true,
+    "stiffness_N_m": 250000.0,
+    "peak_N": 209.8796,
+    "pitch_at_peak_deg": 37.0382,
+    "gap_mm": 48.4732,
+    "stopped_before_edge": true,
+    "yield_factor": 29.5884,
     "tipped": false
    },
    {
     "case": "gives way while lowering",
     "deg": 1.0,
-    "stiffness_N_m": 400000.0,
-    "peak_N": 1406.8383,
-    "pitch_at_peak_deg": 6.1408,
+    "foot_interlock": true,
+    "stiffness_N_m": 250000.0,
+    "peak_N": 1367.5503,
+    "pitch_at_peak_deg": 5.7606,
     "gap_mm": 6.4795,
-    "yield_factor": 2.5589,
+    "stopped_before_edge": false,
+    "yield_factor": 4.541,
     "tipped": false
    },
    {
     "case": "gives way while lowering",
     "deg": 3.0,
-    "stiffness_N_m": 400000.0,
-    "peak_N": 2288.9713,
-    "pitch_at_peak_deg": 4.358,
+    "foot_interlock": true,
+    "stiffness_N_m": 250000.0,
+    "peak_N": 2168.8532,
+    "pitch_at_peak_deg": 4.0434,
     "gap_mm": 19.4386,
-    "yield_factor": 1.5728,
+    "stopped_before_edge": false,
+    "yield_factor": 2.8633,
+    "tipped": false
+   },
+   {
+    "case": "lugs slip while descending",
+    "stiffness_N_m": 250000.0,
+    "peak_N": 3248.8056,
+    "yield_factor": 1.9115,
+    "tipped": false
+   },
+   {
+    "case": "45 deg stair, interlock off",
+    "stiffness_N_m": 250000.0,
+    "peak_N": 3004.8859,
+    "yield_factor": 2.0666,
+    "tipped": false
+   },
+   {
+    "case": "leveller dead, both interlocks off",
+    "stiffness_N_m": 250000.0,
+    "peak_N": 1593.8194,
+    "yield_factor": 3.8963,
+    "tipped": false
+   },
+   {
+    "case": "leveller jams, interlock off",
+    "stiffness_N_m": 250000.0,
+    "peak_N": 1525.2957,
+    "yield_factor": 4.0713,
+    "tipped": false
+   },
+   {
+    "case": "stops short at the edge",
+    "deg": 4.0,
+    "foot_interlock": false,
+    "stiffness_N_m": 400000.0,
+    "peak_N": 380.7666,
+    "pitch_at_peak_deg": 34.5029,
+    "gap_mm": 24.2366,
+    "stopped_before_edge": false,
+    "yield_factor": 16.3092,
+    "tipped": false
+   },
+   {
+    "case": "stops short at the edge",
+    "deg": 4.0,
+    "foot_interlock": true,
+    "stiffness_N_m": 400000.0,
+    "peak_N": 207.0683,
+    "pitch_at_peak_deg": 36.7476,
+    "gap_mm": 24.2366,
+    "stopped_before_edge": true,
+    "yield_factor": 29.9901,
+    "tipped": false
+   },
+   {
+    "case": "stops short at the edge",
+    "deg": 8.0,
+    "foot_interlock": false,
+    "stiffness_N_m": 400000.0,
+    "peak_N": 2190.7822,
+    "pitch_at_peak_deg": 30.9055,
+    "gap_mm": 48.4732,
+    "stopped_before_edge": false,
+    "yield_factor": 2.8346,
+    "tipped": false
+   },
+   {
+    "case": "stops short at the edge",
+    "deg": 8.0,
+    "foot_interlock": true,
+    "stiffness_N_m": 400000.0,
+    "peak_N": 229.0911,
+    "pitch_at_peak_deg": 37.07,
+    "gap_mm": 48.4732,
+    "stopped_before_edge": true,
+    "yield_factor": 27.1071,
+    "tipped": false
+   },
+   {
+    "case": "gives way while lowering",
+    "deg": 1.0,
+    "foot_interlock": true,
+    "stiffness_N_m": 400000.0,
+    "peak_N": 1387.2276,
+    "pitch_at_peak_deg": 6.1157,
+    "gap_mm": 6.4795,
+    "stopped_before_edge": false,
+    "yield_factor": 4.4766,
+    "tipped": false
+   },
+   {
+    "case": "gives way while lowering",
+    "deg": 3.0,
+    "foot_interlock": true,
+    "stiffness_N_m": 400000.0,
+    "peak_N": 2346.0989,
+    "pitch_at_peak_deg": 4.4324,
+    "gap_mm": 19.4386,
+    "stopped_before_edge": false,
+    "yield_factor": 2.6469,
+    "tipped": false
+   },
+   {
+    "case": "lugs slip while descending",
+    "stiffness_N_m": 400000.0,
+    "peak_N": 3747.7492,
+    "yield_factor": 1.657,
+    "tipped": false
+   },
+   {
+    "case": "45 deg stair, interlock off",
+    "stiffness_N_m": 400000.0,
+    "peak_N": 3360.9494,
+    "yield_factor": 1.8477,
+    "tipped": false
+   },
+   {
+    "case": "leveller dead, both interlocks off",
+    "stiffness_N_m": 400000.0,
+    "peak_N": 1879.1003,
+    "yield_factor": 3.3048,
+    "tipped": false
+   },
+   {
+    "case": "leveller jams, interlock off",
+    "stiffness_N_m": 400000.0,
+    "peak_N": 1524.6261,
+    "yield_factor": 4.0731,
     "tipped": false
    }
   ],
   "energy_method": [
    {
     "gap_mm": 0,
-    "k_100k": 1865.4528,
-    "k_200k": 1865.4528,
-    "k_400k": 1865.4528
+    "k_150k": 1941.836,
+    "k_250k": 1941.836,
+    "k_400k": 1941.836
    },
    {
     "gap_mm": 2,
-    "k_100k": 2047.6564,
-    "k_200k": 2204.009,
-    "k_400k": 2469.7172
+    "k_150k": 2205.921,
+    "k_250k": 2354.2472,
+    "k_400k": 2550.839
    },
    {
     "gap_mm": 5,
-    "k_100k": 2275.3748,
-    "k_200k": 2586.6403,
-    "k_400k": 3077.6935
+    "k_150k": 2519.8075,
+    "k_250k": 2806.6676,
+    "k_400k": 3167.8144
    },
    {
     "gap_mm": 10,
-    "k_100k": 2586.6403,
-    "k_200k": 3077.6935,
-    "k_400k": 3819.2103
+    "k_150k": 2934.4443,
+    "k_250k": 3378.6704,
+    "k_400k": 3922.1932
    },
    {
     "gap_mm": 20,
-    "k_100k": 3077.6935,
-    "k_200k": 3819.2103,
-    "k_400k": 4906.8427
+    "k_150k": 3572.4924,
+    "k_250k": 4234.637,
+    "k_400k": 5030.1506
    },
    {
     "gap_mm": 50,
-    "k_100k": 4126.0385,
-    "k_200k": 5351.3807,
-    "k_400k": 7111.6449
+    "k_150k": 4908.7412,
+    "k_250k": 5992.4348,
+    "k_400k": 7278.0093
    }
   ]
  },
  "one_arm_limits": {
-  "steady_worst_N": 932.7264,
-  "other_arm_lets_go_N": 1399.0896,
-  "sudden_zero_gap_N": 1865.4528,
-  "yield_at_N": 3600.0,
-  "actuator_hold_limit_N": 2036.1991,
-  "actuator_move_limit_N": 1357.4661
+  "steady_worst_N": 970.918,
+  "other_arm_lets_go_N": 1456.377,
+  "sudden_zero_gap_N": 1941.836,
+  "yield_at_N": 6210.0,
+  "actuator_hold_limit_N": 3773.5849,
+  "actuator_move_limit_N": 1257.8616
  },
  "no_arms": [
   {
@@ -643,174 +967,730 @@
    "rider_shift_m": -0.09,
    "leveller_deg_s": 10.0,
    "tipped": true,
-   "max_pitch_rate_deg_s": 120.9622,
-   "max_seat_tilt_deg": 91.4094
+   "max_pitch_rate_deg_s": 115.9466,
+   "max_seat_tilt_deg": 91.6701
   },
   {
    "direction": "up",
    "rider_shift_m": -0.09,
    "leveller_deg_s": 15.0,
    "tipped": true,
-   "max_pitch_rate_deg_s": 122.3925,
-   "max_seat_tilt_deg": 91.3704
+   "max_pitch_rate_deg_s": 116.1077,
+   "max_seat_tilt_deg": 91.5122
   },
   {
    "direction": "up",
    "rider_shift_m": -0.09,
    "leveller_deg_s": 25.0,
    "tipped": false,
-   "max_pitch_rate_deg_s": 122.4785,
-   "max_seat_tilt_deg": 53.7514
+   "max_pitch_rate_deg_s": 117.367,
+   "max_seat_tilt_deg": 36.173
   },
   {
    "direction": "up",
    "rider_shift_m": 0.0,
    "leveller_deg_s": 10.0,
    "tipped": true,
-   "max_pitch_rate_deg_s": 124.017,
-   "max_seat_tilt_deg": 91.637
+   "max_pitch_rate_deg_s": 117.3189,
+   "max_seat_tilt_deg": 90.9834
   },
   {
    "direction": "up",
    "rider_shift_m": 0.0,
    "leveller_deg_s": 15.0,
    "tipped": true,
-   "max_pitch_rate_deg_s": 123.5163,
-   "max_seat_tilt_deg": 91.3184
+   "max_pitch_rate_deg_s": 117.3027,
+   "max_seat_tilt_deg": 90.7695
   },
   {
    "direction": "up",
    "rider_shift_m": 0.0,
    "leveller_deg_s": 25.0,
    "tipped": true,
-   "max_pitch_rate_deg_s": 129.8921,
-   "max_seat_tilt_deg": 90.738
+   "max_pitch_rate_deg_s": 117.9834,
+   "max_seat_tilt_deg": 91.5949
   },
   {
    "direction": "up",
    "rider_shift_m": 0.09,
    "leveller_deg_s": 10.0,
    "tipped": true,
-   "max_pitch_rate_deg_s": 143.469,
-   "max_seat_tilt_deg": 90.581
+   "max_pitch_rate_deg_s": 128.6296,
+   "max_seat_tilt_deg": 90.776
   },
   {
    "direction": "up",
    "rider_shift_m": 0.09,
    "leveller_deg_s": 15.0,
    "tipped": true,
-   "max_pitch_rate_deg_s": 141.1087,
-   "max_seat_tilt_deg": 91.1526
+   "max_pitch_rate_deg_s": 126.818,
+   "max_seat_tilt_deg": 91.052
   },
   {
    "direction": "up",
    "rider_shift_m": 0.09,
    "leveller_deg_s": 25.0,
    "tipped": true,
-   "max_pitch_rate_deg_s": 145.9222,
-   "max_seat_tilt_deg": 91.1442
+   "max_pitch_rate_deg_s": 134.1015,
+   "max_seat_tilt_deg": 90.6644
   },
   {
    "direction": "down",
    "rider_shift_m": -0.09,
    "leveller_deg_s": 10.0,
-   "tipped": true,
-   "max_pitch_rate_deg_s": 133.321,
-   "max_seat_tilt_deg": 73.2438
+   "tipped": false,
+   "max_pitch_rate_deg_s": 119.977,
+   "max_seat_tilt_deg": 42.0544
   },
   {
    "direction": "down",
    "rider_shift_m": -0.09,
    "leveller_deg_s": 15.0,
-   "tipped": true,
-   "max_pitch_rate_deg_s": 131.3472,
-   "max_seat_tilt_deg": 63.9804
+   "tipped": false,
+   "max_pitch_rate_deg_s": 118.4115,
+   "max_seat_tilt_deg": 36.4664
   },
   {
    "direction": "down",
    "rider_shift_m": -0.09,
    "leveller_deg_s": 25.0,
-   "tipped": true,
-   "max_pitch_rate_deg_s": 132.1711,
-   "max_seat_tilt_deg": 49.2438
+   "tipped": false,
+   "max_pitch_rate_deg_s": 119.5646,
+   "max_seat_tilt_deg": 28.9661
   },
   {
    "direction": "down",
    "rider_shift_m": 0.0,
    "leveller_deg_s": 10.0,
-   "tipped": true,
-   "max_pitch_rate_deg_s": 133.9021,
-   "max_seat_tilt_deg": 67.2343
+   "tipped": false,
+   "max_pitch_rate_deg_s": 121.4332,
+   "max_seat_tilt_deg": 40.6052
   },
   {
    "direction": "down",
    "rider_shift_m": 0.0,
    "leveller_deg_s": 15.0,
    "tipped": false,
-   "max_pitch_rate_deg_s": 133.9332,
-   "max_seat_tilt_deg": 41.9912
+   "max_pitch_rate_deg_s": 120.5032,
+   "max_seat_tilt_deg": 35.8929
   },
   {
    "direction": "down",
    "rider_shift_m": 0.0,
    "leveller_deg_s": 25.0,
    "tipped": false,
-   "max_pitch_rate_deg_s": 134.7738,
-   "max_seat_tilt_deg": 34.5823
+   "max_pitch_rate_deg_s": 120.4443,
+   "max_seat_tilt_deg": 29.0428
   },
   {
    "direction": "down",
    "rider_shift_m": 0.09,
    "leveller_deg_s": 10.0,
    "tipped": false,
-   "max_pitch_rate_deg_s": 129.8556,
-   "max_seat_tilt_deg": 43.1381
+   "max_pitch_rate_deg_s": 117.9346,
+   "max_seat_tilt_deg": 38.572
   },
   {
    "direction": "down",
    "rider_shift_m": 0.09,
    "leveller_deg_s": 15.0,
    "tipped": false,
-   "max_pitch_rate_deg_s": 129.3203,
-   "max_seat_tilt_deg": 38.7651
+   "max_pitch_rate_deg_s": 117.0724,
+   "max_seat_tilt_deg": 34.1663
   },
   {
    "direction": "down",
    "rider_shift_m": 0.09,
    "leveller_deg_s": 25.0,
    "tipped": false,
-   "max_pitch_rate_deg_s": 130.1262,
-   "max_seat_tilt_deg": 32.9188
+   "max_pitch_rate_deg_s": 117.0457,
+   "max_seat_tilt_deg": 28.0602
   }
  ],
  "steepest_stair_deg": {
-  "0 deg spare": 39.8,
-  "3 deg spare": 38.3
+  "0 deg spare": 39.9,
+  "0 deg spare, leaning": 37.4,
+  "1 deg spare": 39.3,
+  "1 deg spare, leaning": 36.9,
+  "3 deg spare": 38.3,
+  "3 deg spare, leaning": 35.9
+ },
+ "edge_speed_rules": {
+  "no slow-down, 0.10 m/s": {
+   "up": {
+    "bottom": 7.3295,
+    "top": 5.5049,
+    "peak_arm_N": 865.231,
+    "duration_s": 78.81
+   },
+   "down": {
+    "bottom": 9.9427,
+    "top": 3.2605,
+    "peak_arm_N": 1309.9479,
+    "duration_s": 71.13
+   }
+  },
+  "0.04 m/s everywhere at an edge, sensors only": {
+   "up": {
+    "bottom": 2.948,
+    "top": 5.5024,
+    "peak_arm_N": 865.1547,
+    "duration_s": 111.55
+   },
+   "down": {
+    "bottom": 9.4082,
+    "top": 3.2585,
+    "peak_arm_N": 1319.4756,
+    "duration_s": 101.98
+   }
+  },
+  "and 0.016 m/s over the top edge": {
+   "up": {
+    "bottom": 2.948,
+    "top": 3.3963,
+    "peak_arm_N": 870.571,
+    "duration_s": 121.08
+   },
+   "down": {
+    "bottom": 9.4066,
+    "top": 3.2707,
+    "peak_arm_N": 911.2241,
+    "duration_s": 106.77
+   }
+  },
+  "and slow until the tracks settle (used here)": {
+   "up": {
+    "bottom": 2.948,
+    "top": 3.3963,
+    "peak_arm_N": 870.571,
+    "duration_s": 121.08
+   },
+   "down": {
+    "bottom": 5.5319,
+    "top": 3.2707,
+    "peak_arm_N": 911.2241,
+    "duration_s": 109.46
+   }
+  },
+  "same, 0.03 m/s": {
+   "up": {
+    "bottom": 2.7167,
+    "top": 3.4439,
+    "peak_arm_N": 870.732,
+    "duration_s": 139.48
+   },
+   "down": {
+    "bottom": 5.2937,
+    "top": 3.2911,
+    "peak_arm_N": 918.0082,
+    "duration_s": 127.0
+   }
+  },
+  "same, sensors with no look-ahead": {
+   "up": {
+    "bottom": 4.7398,
+    "top": 3.3934,
+    "peak_arm_N": 870.7464,
+    "duration_s": 117.39
+   },
+   "down": {
+    "bottom": 5.4914,
+    "top": 3.2642,
+    "peak_arm_N": 914.4469,
+    "duration_s": 104.54
+   }
+  }
+ },
+ "start_phases": [
+  {
+   "direction": "up",
+   "phase": 0,
+   "bottom": 2.948,
+   "top": 3.3963,
+   "peak_arm_N": 870.571,
+   "max_seat_tilt_deg": 0.8545,
+   "tipped": false
+  },
+  {
+   "direction": "up",
+   "phase": 1,
+   "bottom": 2.9497,
+   "top": 3.3974,
+   "peak_arm_N": 870.6299,
+   "max_seat_tilt_deg": 0.8545,
+   "tipped": false
+  },
+  {
+   "direction": "up",
+   "phase": 2,
+   "bottom": 2.9502,
+   "top": 3.3957,
+   "peak_arm_N": 870.6907,
+   "max_seat_tilt_deg": 0.8543,
+   "tipped": false
+  },
+  {
+   "direction": "up",
+   "phase": 3,
+   "bottom": 2.9508,
+   "top": 3.3921,
+   "peak_arm_N": 870.7505,
+   "max_seat_tilt_deg": 0.8543,
+   "tipped": false
+  },
+  {
+   "direction": "up",
+   "phase": 4,
+   "bottom": 2.9494,
+   "top": 3.3948,
+   "peak_arm_N": 870.5399,
+   "max_seat_tilt_deg": 0.8545,
+   "tipped": false
+  },
+  {
+   "direction": "up",
+   "phase": 5,
+   "bottom": 2.9491,
+   "top": 3.3968,
+   "peak_arm_N": 870.6007,
+   "max_seat_tilt_deg": 0.8545,
+   "tipped": false
+  },
+  {
+   "direction": "up",
+   "phase": 6,
+   "bottom": 2.95,
+   "top": 3.3978,
+   "peak_arm_N": 870.6619,
+   "max_seat_tilt_deg": 0.8544,
+   "tipped": false
+  },
+  {
+   "direction": "up",
+   "phase": 7,
+   "bottom": 2.9503,
+   "top": 3.3942,
+   "peak_arm_N": 870.7216,
+   "max_seat_tilt_deg": 0.8541,
+   "tipped": false
+  },
+  {
+   "direction": "up",
+   "phase": 8,
+   "bottom": 2.9509,
+   "top": 3.3922,
+   "peak_arm_N": 870.5087,
+   "max_seat_tilt_deg": 0.8544,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 0,
+   "bottom": 5.5319,
+   "top": 3.2707,
+   "peak_arm_N": 911.2241,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 1,
+   "bottom": 5.5358,
+   "top": 3.2469,
+   "peak_arm_N": 914.318,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 2,
+   "bottom": 5.5274,
+   "top": 3.2555,
+   "peak_arm_N": 914.3636,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 3,
+   "bottom": 5.6303,
+   "top": 3.2755,
+   "peak_arm_N": 914.1326,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 4,
+   "bottom": 5.5796,
+   "top": 3.2339,
+   "peak_arm_N": 914.457,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 5,
+   "bottom": 5.5495,
+   "top": 3.2703,
+   "peak_arm_N": 914.3632,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 6,
+   "bottom": 5.4931,
+   "top": 3.2539,
+   "peak_arm_N": 914.4248,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 7,
+   "bottom": 5.6133,
+   "top": 3.2565,
+   "peak_arm_N": 914.4739,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  },
+  {
+   "direction": "down",
+   "phase": 8,
+   "bottom": 5.6149,
+   "top": 3.268,
+   "peak_arm_N": 914.5557,
+   "max_seat_tilt_deg": 1.0199,
+   "tipped": false
+  }
+ ],
+ "seat_tilt": {
+  "37.2": {
+   "runs": [
+    {
+     "rider_kg": 120.0,
+     "shift_m": -0.09,
+     "direction": "up",
+     "seat_deg": 0.8543,
+     "edge_rate_deg_s": {
+      "bottom": 3.1436,
+      "top": 3.0271
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 64.6
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": -0.09,
+     "direction": "down",
+     "seat_deg": 1.0164,
+     "edge_rate_deg_s": {
+      "bottom": 5.5588,
+      "top": 4.0751
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 64.6
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": 0.0,
+     "direction": "up",
+     "seat_deg": 0.8545,
+     "edge_rate_deg_s": {
+      "bottom": 2.948,
+      "top": 3.3963
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 59.45
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": 0.0,
+     "direction": "down",
+     "seat_deg": 1.0199,
+     "edge_rate_deg_s": {
+      "bottom": 5.5319,
+      "top": 3.2707
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 59.45
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": 0.09,
+     "direction": "up",
+     "seat_deg": 0.8654,
+     "edge_rate_deg_s": {
+      "bottom": 4.3402,
+      "top": 4.3988
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 54.55
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": 0.09,
+     "direction": "down",
+     "seat_deg": 1.0244,
+     "edge_rate_deg_s": {
+      "bottom": 5.6381,
+      "top": 4.3097
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 54.55
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": -0.09,
+     "direction": "up",
+     "seat_deg": 0.8211,
+     "edge_rate_deg_s": {
+      "bottom": 2.8912,
+      "top": 3.9248
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 62.6
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": -0.09,
+     "direction": "down",
+     "seat_deg": 1.0145,
+     "edge_rate_deg_s": {
+      "bottom": 5.8175,
+      "top": 2.9866
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 62.6
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": 0.0,
+     "direction": "up",
+     "seat_deg": 0.8268,
+     "edge_rate_deg_s": {
+      "bottom": 2.9133,
+      "top": 3.9157
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 59.95
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": 0.0,
+     "direction": "down",
+     "seat_deg": 1.0159,
+     "edge_rate_deg_s": {
+      "bottom": 5.7711,
+      "top": 2.9723
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 59.95
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": 0.09,
+     "direction": "up",
+     "seat_deg": 0.8321,
+     "edge_rate_deg_s": {
+      "bottom": 2.9245,
+      "top": 4.2132
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 57.4
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": 0.09,
+     "direction": "down",
+     "seat_deg": 1.0174,
+     "edge_rate_deg_s": {
+      "bottom": 5.8201,
+      "top": 2.9406
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 57.4
+    }
+   ],
+   "worst_deg": 1.0244,
+   "rocked_onto_legs_deg": 4.2869
+  },
+  "38.0": {
+   "runs": [
+    {
+     "rider_kg": 120.0,
+     "shift_m": -0.09,
+     "direction": "up",
+     "seat_deg": 1.1119,
+     "edge_rate_deg_s": {
+      "bottom": 3.4979,
+      "top": 3.4844
+     },
+     "finished": false,
+     "arm_swing_needed_deg": 66.2
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": -0.09,
+     "direction": "down",
+     "seat_deg": 1.1183,
+     "edge_rate_deg_s": {
+      "bottom": 5.9417,
+      "top": 5.6472
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 66.2
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": 0.0,
+     "direction": "up",
+     "seat_deg": 0.8965,
+     "edge_rate_deg_s": {
+      "bottom": 3.4311,
+      "top": 3.4318
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 60.9
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": 0.0,
+     "direction": "down",
+     "seat_deg": 1.0774,
+     "edge_rate_deg_s": {
+      "bottom": 5.9367,
+      "top": 3.8193
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 60.9
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": 0.09,
+     "direction": "up",
+     "seat_deg": 0.8578,
+     "edge_rate_deg_s": {
+      "bottom": 4.2668,
+      "top": 4.2681
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 55.85
+    },
+    {
+     "rider_kg": 120.0,
+     "shift_m": 0.09,
+     "direction": "down",
+     "seat_deg": 1.0928,
+     "edge_rate_deg_s": {
+      "bottom": 6.1073,
+      "top": 4.407
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 55.85
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": -0.09,
+     "direction": "up",
+     "seat_deg": 0.8164,
+     "edge_rate_deg_s": {
+      "bottom": 2.9605,
+      "top": 3.3312
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 64.1
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": -0.09,
+     "direction": "down",
+     "seat_deg": 1.0533,
+     "edge_rate_deg_s": {
+      "bottom": 6.074,
+      "top": 5.0416
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 64.1
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": 0.0,
+     "direction": "up",
+     "seat_deg": 0.8152,
+     "edge_rate_deg_s": {
+      "bottom": 2.8578,
+      "top": 3.8741
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 61.4
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": 0.0,
+     "direction": "down",
+     "seat_deg": 1.0598,
+     "edge_rate_deg_s": {
+      "bottom": 6.2812,
+      "top": 2.7265
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 61.4
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": 0.09,
+     "direction": "up",
+     "seat_deg": 0.8242,
+     "edge_rate_deg_s": {
+      "bottom": 3.019,
+      "top": 4.1567
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 58.7
+    },
+    {
+     "rider_kg": 45.0,
+     "shift_m": 0.09,
+     "direction": "down",
+     "seat_deg": 1.0674,
+     "edge_rate_deg_s": {
+      "bottom": 6.1353,
+      "top": 3.1043
+     },
+     "finished": true,
+     "arm_swing_needed_deg": 58.7
+    }
+   ],
+   "worst_deg": 1.1183,
+   "rocked_onto_legs_deg": 5.0057
+  }
  },
  "estop": {
   "down, normal stop 0.25 s": {
-   "pitch_excursion_deg": 0.318,
-   "deck_deg": 0.338,
+   "pitch_excursion_deg": 0.37,
+   "deck_deg": 0.3395,
    "tipped": false,
-   "creep_mm": 3.6143
+   "creep_mm": 3.6235
   },
   "up, normal stop 0.25 s": {
-   "pitch_excursion_deg": 0.2886,
-   "deck_deg": 0.2729,
+   "pitch_excursion_deg": 0.377,
+   "deck_deg": 0.3229,
    "tipped": false,
-   "creep_mm": 3.6069
+   "creep_mm": 3.614
   },
   "down, track jams 0.02 s": {
-   "pitch_excursion_deg": 0.2871,
-   "deck_deg": 0.4808,
+   "pitch_excursion_deg": 0.3541,
+   "deck_deg": 0.4972,
    "tipped": false,
-   "creep_mm": 3.61
+   "creep_mm": 3.6132
   },
   "up, track jams 0.02 s": {
-   "pitch_excursion_deg": 0.3856,
-   "deck_deg": 0.3751,
+   "pitch_excursion_deg": 0.5211,
+   "deck_deg": 0.4741,
    "tipped": false,
-   "creep_mm": 3.6213
+   "creep_mm": 3.6231
   }
  },
  "envelope": [
@@ -819,11 +1699,11 @@
    "going": 0.3,
    "pitch_deg": 26.5651,
    "rider_kg": 45,
-   "down_deg": 22.2289,
-   "up_deg": 5.3513,
-   "down_lean_deg": 19.9265,
-   "up_lean_deg": 1.8863,
-   "worst_deg": 1.8863,
+   "down_deg": 22.5626,
+   "up_deg": 5.5098,
+   "down_lean_deg": 20.3105,
+   "up_lean_deg": 2.0862,
+   "worst_deg": 2.0862,
    "arm_deg": 42.3,
    "tilt_ok": true
   },
@@ -832,12 +1712,12 @@
    "going": 0.3,
    "pitch_deg": 26.5651,
    "rider_kg": 75,
-   "down_deg": 20.4424,
-   "up_deg": 3.9649,
-   "down_lean_deg": 17.4129,
-   "up_lean_deg": -0.3357,
-   "worst_deg": -0.3357,
-   "arm_deg": 41.9,
+   "down_deg": 20.7301,
+   "up_deg": 4.0954,
+   "down_lean_deg": 17.7518,
+   "up_lean_deg": -0.1675,
+   "worst_deg": -0.1675,
+   "arm_deg": 41.95,
    "tilt_ok": true
   },
   {
@@ -845,11 +1725,11 @@
    "going": 0.3,
    "pitch_deg": 26.5651,
    "rider_kg": 100,
-   "down_deg": 19.4661,
-   "up_deg": 3.2566,
-   "down_lean_deg": 16.0342,
-   "up_lean_deg": -1.4679,
-   "worst_deg": -1.4679,
+   "down_deg": 19.7216,
+   "up_deg": 3.3694,
+   "down_lean_deg": 16.3384,
+   "up_lean_deg": -1.3212,
+   "worst_deg": -1.3212,
    "arm_deg": 41.7,
    "tilt_ok": true
   },
@@ -858,12 +1738,12 @@
    "going": 0.3,
    "pitch_deg": 26.5651,
    "rider_kg": 120,
-   "down_deg": 18.8808,
-   "up_deg": 2.8473,
-   "down_lean_deg": 15.2065,
-   "up_lean_deg": -2.1209,
-   "worst_deg": -2.1209,
-   "arm_deg": 41.5,
+   "down_deg": 19.1148,
+   "up_deg": 2.9489,
+   "down_lean_deg": 15.4866,
+   "up_lean_deg": -1.9883,
+   "worst_deg": -1.9883,
+   "arm_deg": 41.55,
    "tilt_ok": true
   },
   {
@@ -871,12 +1751,12 @@
    "going": 0.28,
    "pitch_deg": 31.2637,
    "rider_kg": 45,
-   "down_deg": 19.1572,
-   "up_deg": 9.395,
-   "down_lean_deg": 16.8708,
-   "up_lean_deg": 5.9324,
-   "worst_deg": 5.9324,
-   "arm_deg": 49.7,
+   "down_deg": 19.47,
+   "up_deg": 9.5976,
+   "down_lean_deg": 17.2331,
+   "up_lean_deg": 6.1774,
+   "worst_deg": 6.1774,
+   "arm_deg": 49.65,
    "tilt_ok": true
   },
   {
@@ -884,11 +1764,11 @@
    "going": 0.28,
    "pitch_deg": 31.2637,
    "rider_kg": 75,
-   "down_deg": 17.5836,
-   "up_deg": 7.5902,
-   "down_lean_deg": 14.584,
-   "up_lean_deg": 3.2816,
-   "worst_deg": 3.2816,
+   "down_deg": 17.8523,
+   "up_deg": 7.7571,
+   "down_lean_deg": 14.9029,
+   "up_lean_deg": 3.4869,
+   "worst_deg": 3.4869,
    "arm_deg": 49.35,
    "tilt_ok": true
   },
@@ -897,11 +1777,11 @@
    "going": 0.28,
    "pitch_deg": 31.2637,
    "rider_kg": 100,
-   "down_deg": 16.7227,
-   "up_deg": 6.6693,
-   "down_lean_deg": 13.3293,
-   "up_lean_deg": 1.9316,
-   "worst_deg": 1.9316,
+   "down_deg": 16.961,
+   "up_deg": 6.8135,
+   "down_lean_deg": 13.6154,
+   "up_lean_deg": 2.1103,
+   "worst_deg": 2.1103,
    "arm_deg": 49.1,
    "tilt_ok": true
   },
@@ -910,12 +1790,12 @@
    "going": 0.28,
    "pitch_deg": 31.2637,
    "rider_kg": 120,
-   "down_deg": 16.2062,
-   "up_deg": 6.1375,
-   "down_lean_deg": 12.5757,
-   "up_lean_deg": 1.1536,
-   "worst_deg": 1.1536,
-   "arm_deg": 48.95,
+   "down_deg": 16.4243,
+   "up_deg": 6.2674,
+   "down_lean_deg": 12.839,
+   "up_lean_deg": 1.3149,
+   "worst_deg": 1.3149,
+   "arm_deg": 49.0,
    "tilt_ok": true
   },
   {
@@ -923,12 +1803,12 @@
    "going": 0.25,
    "pitch_deg": 34.992,
    "rider_kg": 45,
-   "down_deg": 17.7761,
-   "up_deg": 15.0704,
-   "down_lean_deg": 15.5711,
-   "up_lean_deg": 11.5846,
-   "worst_deg": 11.5846,
-   "arm_deg": 56.0,
+   "down_deg": 18.081,
+   "up_deg": 15.3705,
+   "down_lean_deg": 15.9246,
+   "up_lean_deg": 11.9294,
+   "worst_deg": 11.9294,
+   "arm_deg": 55.95,
    "tilt_ok": true
   },
   {
@@ -936,11 +1816,11 @@
    "going": 0.25,
    "pitch_deg": 34.992,
    "rider_kg": 75,
-   "down_deg": 16.2964,
-   "up_deg": 12.5508,
-   "down_lean_deg": 13.398,
-   "up_lean_deg": 8.19,
-   "worst_deg": 8.19,
+   "down_deg": 16.559,
+   "up_deg": 12.7958,
+   "down_lean_deg": 13.7104,
+   "up_lean_deg": 8.4751,
+   "worst_deg": 8.4751,
    "arm_deg": 55.7,
    "tilt_ok": true
   },
@@ -949,11 +1829,11 @@
    "going": 0.25,
    "pitch_deg": 34.992,
    "rider_kg": 100,
-   "down_deg": 15.4825,
-   "up_deg": 11.2681,
-   "down_lean_deg": 12.1999,
-   "up_lean_deg": 6.4646,
-   "worst_deg": 6.4646,
+   "down_deg": 15.716,
+   "up_deg": 11.4789,
+   "down_lean_deg": 12.4808,
+   "up_lean_deg": 6.7109,
+   "worst_deg": 6.7109,
    "arm_deg": 55.5,
    "tilt_ok": true
   },
@@ -962,12 +1842,12 @@
    "going": 0.25,
    "pitch_deg": 34.992,
    "rider_kg": 120,
-   "down_deg": 14.9928,
-   "up_deg": 10.5289,
-   "down_lean_deg": 11.4782,
-   "up_lean_deg": 5.4717,
-   "worst_deg": 5.4717,
-   "arm_deg": 55.4,
+   "down_deg": 15.2067,
+   "up_deg": 10.7181,
+   "down_lean_deg": 11.7372,
+   "up_lean_deg": 5.6931,
+   "worst_deg": 5.6931,
+   "arm_deg": 55.35,
    "tilt_ok": true
   },
   {
@@ -975,12 +1855,12 @@
    "going": 0.25,
    "pitch_deg": 37.2348,
    "rider_kg": 45,
-   "down_deg": 15.4602,
-   "up_deg": 15.0496,
-   "down_lean_deg": 13.214,
-   "up_lean_deg": 11.5953,
-   "worst_deg": 11.5953,
-   "arm_deg": 60.05,
+   "down_deg": 15.7489,
+   "up_deg": 15.322,
+   "down_lean_deg": 13.5511,
+   "up_lean_deg": 11.912,
+   "worst_deg": 11.912,
+   "arm_deg": 59.95,
    "tilt_ok": true
   },
   {
@@ -988,12 +1868,12 @@
    "going": 0.25,
    "pitch_deg": 37.2348,
    "rider_kg": 75,
-   "down_deg": 14.1345,
-   "up_deg": 12.6239,
-   "down_lean_deg": 11.1938,
-   "up_lean_deg": 8.3018,
-   "worst_deg": 8.3018,
-   "arm_deg": 59.8,
+   "down_deg": 14.3814,
+   "up_deg": 12.8478,
+   "down_lean_deg": 11.4898,
+   "up_lean_deg": 8.5657,
+   "worst_deg": 8.5657,
+   "arm_deg": 59.75,
    "tilt_ok": true
   },
   {
@@ -1001,11 +1881,11 @@
    "going": 0.25,
    "pitch_deg": 37.2348,
    "rider_kg": 100,
-   "down_deg": 13.4074,
-   "up_deg": 11.3882,
-   "down_lean_deg": 10.0834,
-   "up_lean_deg": 6.6262,
-   "worst_deg": 6.6262,
+   "down_deg": 13.6261,
+   "up_deg": 11.5814,
+   "down_lean_deg": 10.3488,
+   "up_lean_deg": 6.855,
+   "worst_deg": 6.855,
    "arm_deg": 59.6,
    "tilt_ok": true
   },
@@ -1014,77 +1894,129 @@
    "going": 0.25,
    "pitch_deg": 37.2348,
    "rider_kg": 120,
-   "down_deg": 12.9705,
-   "up_deg": 10.6757,
-   "down_lean_deg": 9.4158,
-   "up_lean_deg": 5.6614,
-   "worst_deg": 5.6614,
-   "arm_deg": 59.5,
+   "down_deg": 13.1704,
+   "up_deg": 10.8494,
+   "down_lean_deg": 9.66,
+   "up_lean_deg": 5.8676,
+   "worst_deg": 5.8676,
+   "arm_deg": 59.45,
    "tilt_ok": true
+  },
+  {
+   "rise": 0.195,
+   "going": 0.25,
+   "pitch_deg": 37.9542,
+   "rider_kg": 45,
+   "down_deg": 14.9889,
+   "up_deg": 15.2824,
+   "down_lean_deg": 12.7775,
+   "up_lean_deg": 11.8835,
+   "worst_deg": 11.8835,
+   "arm_deg": 61.3,
+   "tilt_ok": false
+  },
+  {
+   "rise": 0.195,
+   "going": 0.25,
+   "pitch_deg": 37.9542,
+   "rider_kg": 75,
+   "down_deg": 13.6726,
+   "up_deg": 12.8448,
+   "down_lean_deg": 10.7668,
+   "up_lean_deg": 8.5764,
+   "worst_deg": 8.5764,
+   "arm_deg": 61.05,
+   "tilt_ok": false
+  },
+  {
+   "rise": 0.195,
+   "going": 0.25,
+   "pitch_deg": 37.9542,
+   "rider_kg": 100,
+   "down_deg": 12.9462,
+   "up_deg": 11.5968,
+   "down_lean_deg": 9.655,
+   "up_lean_deg": 6.8851,
+   "worst_deg": 6.8851,
+   "arm_deg": 60.95,
+   "tilt_ok": false
+  },
+  {
+   "rise": 0.195,
+   "going": 0.25,
+   "pitch_deg": 37.9542,
+   "rider_kg": 120,
+   "down_deg": 12.5081,
+   "up_deg": 10.8753,
+   "down_lean_deg": 8.9842,
+   "up_lean_deg": 5.9086,
+   "worst_deg": 5.9086,
+   "arm_deg": 60.85,
+   "tilt_ok": false
   },
   {
    "rise": 0.2,
    "going": 0.24,
    "pitch_deg": 39.8056,
    "rider_kg": 45,
-   "down_deg": 13.5784,
-   "up_deg": 16.8342,
-   "down_lean_deg": 11.3343,
-   "up_lean_deg": 13.3962,
-   "worst_deg": 11.3343,
-   "arm_deg": 64.9,
-   "tilt_ok": true
+   "down_deg": 13.8547,
+   "up_deg": 17.1205,
+   "down_lean_deg": 11.6585,
+   "up_lean_deg": 13.7276,
+   "worst_deg": 11.6585,
+   "arm_deg": 64.8,
+   "tilt_ok": false
   },
   {
    "rise": 0.2,
    "going": 0.24,
    "pitch_deg": 39.8056,
    "rider_kg": 75,
-   "down_deg": 12.3771,
-   "up_deg": 14.2374,
-   "down_lean_deg": 9.4436,
-   "up_lean_deg": 9.9257,
-   "worst_deg": 9.4436,
-   "arm_deg": 64.7,
-   "tilt_ok": true
+   "down_deg": 12.6123,
+   "up_deg": 14.4732,
+   "down_lean_deg": 9.7275,
+   "up_lean_deg": 10.2021,
+   "worst_deg": 9.7275,
+   "arm_deg": 64.65,
+   "tilt_ok": false
   },
   {
    "rise": 0.2,
    "going": 0.24,
    "pitch_deg": 39.8056,
    "rider_kg": 100,
-   "down_deg": 11.7181,
-   "up_deg": 12.9149,
-   "down_lean_deg": 8.4049,
-   "up_lean_deg": 8.1599,
-   "worst_deg": 8.1599,
-   "arm_deg": 64.6,
-   "tilt_ok": true
-  },
-  {
-   "rise": 0.2,
-   "going": 0.24,
-   "pitch_deg": 39.8056,
-   "rider_kg": 120,
-   "down_deg": 11.3221,
-   "up_deg": 12.1526,
-   "down_lean_deg": 7.7804,
-   "up_lean_deg": 7.1433,
-   "worst_deg": 7.1433,
+   "down_deg": 11.926,
+   "up_deg": 13.1185,
+   "down_lean_deg": 8.6591,
+   "up_lean_deg": 8.3996,
+   "worst_deg": 8.3996,
    "arm_deg": 64.5,
-   "tilt_ok": true
+   "tilt_ok": false
+  },
+  {
+   "rise": 0.2,
+   "going": 0.24,
+   "pitch_deg": 39.8056,
+   "rider_kg": 120,
+   "down_deg": 11.512,
+   "up_deg": 12.3357,
+   "down_lean_deg": 8.0141,
+   "up_lean_deg": 7.3593,
+   "worst_deg": 7.3593,
+   "arm_deg": 64.45,
+   "tilt_ok": false
   },
   {
    "rise": 0.22,
    "going": 0.22,
    "pitch_deg": 45.0,
    "rider_kg": 45,
-   "down_deg": 9.6673,
-   "up_deg": 20.142,
-   "down_lean_deg": 7.4253,
-   "up_lean_deg": 16.744,
-   "worst_deg": 7.4253,
-   "arm_deg": 75.8,
+   "down_deg": 9.9179,
+   "up_deg": 20.449,
+   "down_lean_deg": 7.723,
+   "up_lean_deg": 17.0973,
+   "worst_deg": 7.723,
+   "arm_deg": 75.6,
    "tilt_ok": false
   },
   {
@@ -1092,12 +2024,12 @@
    "going": 0.22,
    "pitch_deg": 45.0,
    "rider_kg": 75,
-   "down_deg": 8.7222,
-   "up_deg": 17.2442,
-   "down_lean_deg": 5.8001,
-   "up_lean_deg": 12.9612,
-   "worst_deg": 5.8001,
-   "arm_deg": 75.8,
+   "down_deg": 8.9334,
+   "up_deg": 17.4981,
+   "down_lean_deg": 6.059,
+   "up_lean_deg": 13.257,
+   "worst_deg": 6.059,
+   "arm_deg": 75.6,
    "tilt_ok": false
   },
   {
@@ -1105,12 +2037,12 @@
    "going": 0.22,
    "pitch_deg": 45.0,
    "rider_kg": 100,
-   "down_deg": 8.2039,
-   "up_deg": 15.7688,
-   "down_lean_deg": 4.9081,
-   "up_lean_deg": 11.0358,
-   "worst_deg": 4.9081,
-   "arm_deg": 75.8,
+   "down_deg": 8.3896,
+   "up_deg": 15.9883,
+   "down_lean_deg": 5.1392,
+   "up_lean_deg": 11.2925,
+   "worst_deg": 5.1392,
+   "arm_deg": 75.65,
    "tilt_ok": false
   },
   {
@@ -1118,88 +2050,88 @@
    "going": 0.22,
    "pitch_deg": 45.0,
    "rider_kg": 120,
-   "down_deg": 7.8924,
-   "up_deg": 14.9186,
-   "down_lean_deg": 4.3721,
-   "up_lean_deg": 9.9274,
-   "worst_deg": 4.3721,
-   "arm_deg": 75.8,
+   "down_deg": 8.0616,
+   "up_deg": 15.1162,
+   "down_lean_deg": 4.5842,
+   "up_lean_deg": 10.1588,
+   "worst_deg": 4.5842,
+   "arm_deg": 75.65,
    "tilt_ok": false
   }
  ],
  "cg_sweep": [
   {
    "rider_shift_m": -0.15,
-   "down_deg": 7.0029,
-   "up_deg": 18.6484
+   "down_deg": 7.2767,
+   "up_deg": 18.7677
   },
   {
    "rider_shift_m": -0.1,
-   "down_deg": 9.0157,
-   "up_deg": 16.057
+   "down_deg": 9.2649,
+   "up_deg": 16.1942
   },
   {
    "rider_shift_m": -0.05,
-   "down_deg": 11.0064,
-   "up_deg": 13.3964
+   "down_deg": 11.2309,
+   "up_deg": 13.5518
   },
   {
    "rider_shift_m": 0.0,
-   "down_deg": 12.9705,
-   "up_deg": 10.6757
+   "down_deg": 13.1704,
+   "up_deg": 10.8494
   },
   {
    "rider_shift_m": 0.05,
-   "down_deg": 14.9041,
-   "up_deg": 7.9054
+   "down_deg": 15.0797,
+   "up_deg": 8.0973
   },
   {
    "rider_shift_m": 0.1,
-   "down_deg": 16.8035,
-   "up_deg": 5.0974
+   "down_deg": 16.9553,
+   "up_deg": 5.3071
   },
   {
    "rider_shift_m": 0.15,
-   "down_deg": 18.6657,
-   "up_deg": 2.2647
+   "down_deg": 18.7942,
+   "up_deg": 2.4914
   }
  ],
  "turn": {
   "bounds": {
-   "square_up_m": 1.289,
-   "spin_m": 1.4723
+   "square_up_m": 1.307,
+   "spin_m": 1.4884
   },
   "skid": {
-   "moment_Nm": 416.8063,
-   "pull_per_track_N": 777.6237,
-   "grip_per_track_N": 906.1006,
+   "moment_Nm": 427.3883,
+   "pull_per_track_N": 797.3663,
+   "grip_per_track_N": 929.1051,
    "grip_used": 0.8582,
-   "energy_per_180_J": 1309.4356
+   "energy_per_180_J": 1342.6801
   },
   "min_depth_by_flight_width": {
    "0.90": {
     "skid": null,
-    "sideways too": 1.4117
+    "sideways too": 1.4258
    },
    "1.00": {
-    "skid": 1.475,
-    "sideways too": 1.3625
+    "skid": 1.4891,
+    "sideways too": 1.3766
    },
    "1.10": {
-    "skid": 1.475,
-    "sideways too": 1.2992
+    "skid": 1.482,
+    "sideways too": 1.3133
    },
    "1.20": {
-    "skid": 1.482,
-    "sideways too": 1.2922
+    "skid": 1.4891,
+    "sideways too": 1.3133
    },
    "1.35": {
-    "skid": 1.4469,
-    "sideways too": 1.2992
+    "skid": 1.468,
+    "sideways too": 1.3133
    },
    "1.50": {
-    "skid": 1.4469,
-    "sideways too": 1.2922
+    "skid": 1.4609,
+    "sideways too": 1.3133
    }
   }
  },
@@ -1233,116 +2165,116 @@
    1.1
   ],
   "margin_deg": [
-   -5.774,
-   -4.8393,
-   -3.9782,
-   -3.1406,
-   -2.2815,
-   -1.4008,
-   -0.4978,
-   0.3758,
-   1.1812,
-   1.9691,
-   2.7397,
-   3.4933,
-   4.2303,
-   4.9508,
-   5.6553,
-   6.3441,
-   7.0174,
-   7.6757,
-   8.3192,
-   8.9483,
-   9.5634,
-   10.1647,
-   10.7526,
-   11.3274,
-   11.8894,
-   12.439
+   -5.7631,
+   -4.812,
+   -3.9354,
+   -3.0821,
+   -2.2067,
+   -1.3087,
+   -0.3877,
+   0.4879,
+   1.3052,
+   2.1044,
+   2.8857,
+   3.6495,
+   4.396,
+   5.1257,
+   5.8387,
+   6.5356,
+   7.2166,
+   7.8821,
+   8.5324,
+   9.1679,
+   9.7889,
+   10.3958,
+   10.989,
+   11.5687,
+   12.1353,
+   12.6891
   ],
   "margin_no_lean_deg": [
-   -1.2404,
-   -0.3507,
-   0.5187,
-   1.3682,
-   2.198,
-   3.0085,
-   3.8001,
-   4.573,
-   5.3278,
-   6.0647,
-   6.7842,
-   7.4867,
-   8.1725,
-   8.842,
-   9.4957,
-   10.1339,
-   10.757,
-   11.3655,
-   11.9596,
-   12.5398,
-   13.1064,
-   13.6598,
-   14.2004,
-   14.7285,
-   15.2444,
-   15.7485
+   -1.2626,
+   -0.3569,
+   0.5278,
+   1.3918,
+   2.2355,
+   3.0592,
+   3.8634,
+   4.6483,
+   5.4144,
+   6.162,
+   6.8917,
+   7.6038,
+   8.2987,
+   8.9768,
+   9.6386,
+   10.2845,
+   10.9149,
+   11.5301,
+   12.1306,
+   12.7168,
+   13.2891,
+   13.8478,
+   14.3934,
+   14.9261,
+   15.4464,
+   15.9546
   ],
   "depth_flight_1.2": [
-   1.1797,
    1.1867,
    1.2078,
-   1.2359,
+   1.2289,
    1.25,
-   1.2711,
-   1.2781,
-   1.3133,
-   1.3203,
+   1.257,
+   1.2852,
+   1.3062,
+   1.3414,
+   1.3414,
    1.3555,
-   1.3766,
    1.3977,
-   1.4117,
-   1.4188,
+   1.4047,
+   1.4398,
    1.4539,
-   1.4539,
+   1.482,
    1.4891,
-   1.4961,
-   1.5312,
-   1.5383,
+   1.5031,
+   1.5242,
+   1.5453,
    1.5664,
-   1.5734,
-   1.6086,
-   1.6156,
-   1.6438,
-   1.6789
+   1.5945,
+   1.6016,
+   1.6227,
+   1.6367,
+   1.6578,
+   1.6859
   ],
   "depth_square": [
-   0.969,
-   0.989,
-   1.009,
-   1.029,
-   1.049,
-   1.069,
-   1.089,
-   1.109,
-   1.129,
-   1.149,
-   1.169,
-   1.189,
-   1.209,
-   1.229,
-   1.249,
-   1.269,
-   1.289,
-   1.309,
-   1.329,
-   1.349,
-   1.369,
-   1.389,
-   1.409,
-   1.429,
-   1.449,
-   1.469
+   0.987,
+   1.007,
+   1.027,
+   1.047,
+   1.067,
+   1.087,
+   1.107,
+   1.127,
+   1.147,
+   1.167,
+   1.187,
+   1.207,
+   1.227,
+   1.247,
+   1.267,
+   1.287,
+   1.307,
+   1.327,
+   1.347,
+   1.367,
+   1.387,
+   1.407,
+   1.427,
+   1.447,
+   1.467,
+   1.487
   ]
  },
  "trip": {
@@ -1351,17 +2283,17 @@
   "turns": 14,
   "landing_crossings": 16,
   "bottom_transitions": 16,
-  "time_min": 22.3507,
-  "climb_min": 11.498,
-  "climb_Wh": 16.5012,
-  "turn_Wh": 8.4871,
-  "standby_Wh": 14.9004,
-  "total_Wh": 39.8888,
-  "trips_per_charge": 10.2686,
-  "reserve_after_one": 0.9026,
-  "motor_loss_W_climbing": 118.2389,
-  "descent_heat_kJ": 27.3184,
-  "motor_rise_K": 8.2506,
-  "brake_only_rise_K": 43.723
+  "time_min": 36.572,
+  "climb_min": 19.0607,
+  "climb_Wh": 16.9202,
+  "turn_Wh": 8.7026,
+  "standby_Wh": 24.3813,
+  "total_Wh": 50.0041,
+  "trips_per_charge": 8.1913,
+  "reserve_after_one": 0.8779,
+  "motor_loss_W_climbing": 121.2408,
+  "descent_heat_kJ": 28.012,
+  "motor_rise_K": 8.4601,
+  "brake_only_rise_K": 44.833
  }
 }

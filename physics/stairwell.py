@@ -12,7 +12,7 @@ from model import G, cg_on_slope, flat_run, pitch, sizing, total_mass
 # down, so the machine may overhang it). The departing flight is X<0,
 # Y>W-flight and is solid. The machine must end square to it, uphill end first.
 @njit(cache=True)
-def _search(D, W, wf, L, B, cgo, clr, omni, cell, NA):
+def _search(D, W, wf, L, B, cgo, clr, omni, cell, NA, hr, hw):
     na = NA
     da = 2 * math.pi / na
     x0, nx, ny = -0.9, int((D + 0.9) / cell) + 2, int(W / cell) + 2
@@ -38,6 +38,10 @@ def _search(D, W, wf, L, B, cgo, clr, omni, cell, NA):
             if X > D - clr or Y < clr or Y > W - clr:
                 return False
             if X < 0 and Y > wf - clr:
+                return False
+        for v in (-hw, hw):                        # push handle: walls only, it clears the steps
+            X, Y = x + c * (L / 2 + hr) - s * v, y + s * (L / 2 + hr) + c * v
+            if X > D - clr or Y < clr or Y > W - clr:
                 return False
         return True
     x, y = 0.16 - cgo, wf / 2
@@ -79,8 +83,9 @@ def min_landing_depth(p, flight=None, length=None, width=None, omni=False, fine=
     wf = flight or b["flight_width"]
     L, B = length or e["length"], width or e["width"]
     W = 2 * wf + b["well_gap"]
-    cgo = cg_on_slope(p, 0.0)[0] - flat_run(p) / 2
+    cgo = cg_on_slope(p, 0.0)[0] - e["centre_s"]
     grid = (0.012, 180) if fine else (0.02, 120)
+    grid += (e["handle_reach"], e["handle_half_width"])
     lo, hi = 0.8, 2.6
     if not _search(hi, W, wf, L, B, cgo, b["wall_clearance"], omni, *grid):
         return math.inf

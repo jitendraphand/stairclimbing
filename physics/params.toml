@@ -23,23 +23,26 @@ gauge = 0.536         # centre to centre of the two tracks
 belt_width = 0.096
 
 [envelope]            # overall plan size
-length = 1.259        # CAD: idler y -0.522, r 0.078; sprocket y 0.572, r 0.087
+length = 1.277        # over the track covers, CAD y -0.609 to 0.668
 width = 0.640
+centre_s = 0.489      # middle of that length
+handle_reach = 0.026  # push handle beyond the uphill cover, 0.9 m up, so it clears the steps
+handle_half_width = 0.14
 
 [chassis]             # everything that tilts with the tracks. Masses from the CAD log
-mass = 108.3
-s = 0.612
-w = 0.149
-inertia = 14.0        # pitch, about its own CG, ESTIMATED
+mass = 113.8
+s = 0.611
+w = 0.145
+inertia = 15.0        # pitch, about its own CG, ESTIMATED
 
 [deck]                # seat, backrest, footrest, electronics: on the levelling pin
-mass = 35.6
-s = -0.109            # CG relative to the pin, deck level
-w = 0.141
+mass = 36.8
+s = -0.111            # CG relative to the pin, deck level
+w = 0.138
 inertia = 4.0         # ESTIMATED
 pivot_s = 0.780
 pivot_w = 0.255
-max_tilt = 42.0       # levelling is one-way, 0 to this
+max_tilt = 37.5       # levelling is one-way, 0 to this. Cut from 42 to keep about 25 mm clear of the motors
 
 [rider]
 mass = 120.0
@@ -55,13 +58,15 @@ pivot_w = 0.100
 length = 0.375
 wheel_radius = 0.045
 max_angle = 65.0
-rate = 5.0            # deg/s, ASSUMED
-stiffness = 1.5e5     # N/m at the feet, both arms, ASSUMED
-damping = 4.0e3       # N s/m, both arms, ASSUMED
-tested_load = 1800.0  # N on one foot, CAD stress test
-tested_factor = 2.0   # lowest yield factor found at that load (chassis mount)
-actuator_ratio = 4.42 # one actuator's force per unit foot load (3.8 kN for 0.86 kN)
-actuator_hold = 9000.0
+rate = 3.0            # deg/s, loaded. The unloaded arm lifts at twice this
+stiffness = 5.0e5     # N/m, both tyres. CAD asks for 250 N/mm each; not measured
+damping = 3.4e3       # N s/m, both arms, ASSUMED
+interlock = 1         # 1: tracks stop near the top edge unless the feet report load
+load_seen = 30.0      # N, foot load the interlock counts as contact, ASSUMED
+tested_load = 3000.0  # N on one foot with one actuator, CAD stress test
+tested_factor = 2.07  # lowest yield factor found at that load (chassis mount; arms 2.31)
+actuator_ratio = 4.77 # one actuator's force per unit foot load (14.3 kN for 3 kN)
+actuator_hold = 18000.0
 actuator_move = 6000.0
 
 [antitip]             # sliding legs at the downhill end
@@ -71,6 +76,13 @@ wheel_w = 0.065
 
 [drive]
 speed = 0.10          # m/s along the slope
+edge_speed = 0.04     # m/s while either step edge is under the machine
+cross_speed = 0.016   # m/s while the weight passes over the top edge on the arms
+slow_until_settled = 1 # 1: also stay slow while the tracks are between level and the stair angle
+edge_look = 0.15      # m, slows this far before a sensor reaches the edge, ASSUMED
+sensor_s = [0.030, 0.990]  # edge sensors, looking straight down (CAD y -0.430 and 0.530)
+motor_rated = 120.0   # N m per sprocket, CAD specification
+brake_hold = 220.0    # N m each, CAD specification
 drive_radius = 0.0637
 efficiency = 0.60     # battery to belt (motor, gearbox, belt flexing)
 belt_loss = 0.08      # extra belt pull as a fraction of weight
