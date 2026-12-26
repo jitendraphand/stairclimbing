@@ -16,7 +16,6 @@ from model import G, cg_on_slope, nosings, outline, pitch, profile, upper
 
 KN, CN = 4.0e5, 6.0e3          # contact stiffness N/m, damping N s/m (both tracks)
 VS = 0.002                     # friction regularisation speed, m/s
-KA, CA = 1.5e5, 4.0e3          # landing-arm foot
 KL, CL = 6.0e4, 1.5e3          # leveller N m/rad, N m s/rad
 
 
@@ -24,7 +23,7 @@ KL, CL = 6.0e4, 1.5e3          # leveller N m/rad, N m s/rad
 def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx, rcz, Ic,
          mu_, rux, ruz, Iu, fric, vcmd, acc, stop_t, stop_dec, lev_rate, lev_on, lev_fail_t,
          arm_on, arm_s, arm_w, arm_len, arm_r, arm_max, arm_rate, theta, mode, x_end, s_edge, s_flat,
-         tilt_max, lev_stop, lev_gain, lev_db):
+         tilt_max, lev_stop, lev_gain, lev_db, KA, CA, arm_fix, arm_slip):
     n = out.shape[0]
     y = y0.copy()               # x z phi psi  vx vz wphi wpsi
     H = nst * rise
@@ -154,7 +153,11 @@ def _run(dt, nstep, every, y0, out, off, nrm, corner, rise, going, nst, mc, rcx,
                         phase = 3
                 elif phase == 3:                          # lower
                     v_t = 0.0
-                    ext_v = -arm_rate
+                    ext_v = 0.0 if arm_fix > 0.0 else -arm_rate
+                    if arm_slip > 0.0 and ph < 0.12:      # let go, then catch
+                        ext -= arm_slip
+                        ext_v = 0.0
+                        phase = 9
                     if ph < 0.004 and Fa < 60.0 or ext <= 0.0:
                         phase = 4
                 elif phase == 4:
@@ -252,10 +255,13 @@ COLS = ["t", "x", "z", "pitch", "deck", "belt", "arm", "arm_N", "contacts", "pul
 
 
 def simulate(p, direction="up", arm=True, leveller=True, stop_at=None, lev_fail_at=None,
-             tilt_stop=None, start=None, end=None, T=None, dt=5e-5, every=200, mu=None):
+             tilt_stop=None, start=None, end=None, T=None, dt=5e-5, every=200, mu=None, arm_fix=0.0, arm_slip=0.0, arm_k=None, arm_c=None):
     """Run one flight. direction 'up' drives front first up; 'down' reverses down.
 
     start/end are pivot x positions. stop_at (s) triggers the emergency stop.
+    arm_fix (deg) stops the arms short at that swing and holds them there, so the
+    machine drops onto them. arm_slip (deg) lets them give way by that much at 7
+    degrees of pitch while lowering, then holds.
     Returns a dict of time series (radians, SI).
     """
     th, d = pitch(p)
@@ -287,10 +293,11 @@ def simulate(p, direction="up", arm=True, leveller=True, stop_at=None, lev_fail_
                   1e9 if stop_at is None else stop_at, dr["speed"] / dr["estop_time"],
                   math.radians(p["leveller"]["rate"]), leveller,
                   1e9 if lev_fail_at is None else lev_fail_at, arm, a["pivot_s"] - ps,
-                  a["pivot_w"] - pw, a["length"], a["wheel_radius"], math.radians(a["max_angle"]),
+                  a["pivot_w"] - pw, a["length"], a["wheel_radius"], math.radians(arm_fix or a["max_angle"]),
                   math.radians(a["rate"]), th, 0 if up else 1, x1, s_e, s_f, math.radians(dk["max_tilt"]),
                   1e9 if tilt_stop is None else math.radians(tilt_stop),
-                  p["leveller"]["gain"], math.radians(p["leveller"]["deadband"]))
+                  p["leveller"]["gain"], math.radians(p["leveller"]["deadband"]),
+                  arm_k or a["stiffness"], arm_c or a["damping"], math.radians(arm_fix), math.radians(arm_slip))
     out = {k: rec[:, i] for i, k in enumerate(COLS)}
     out["losses"] = W
     out["tipped"] = bool(np.max(np.abs(rec[-1, 3:5])) > 1.2)

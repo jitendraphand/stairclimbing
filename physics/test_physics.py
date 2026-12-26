@@ -36,24 +36,24 @@ def test_levelled_cg_by_hand():
     # rider and deck act through the pin (plus their offset); chassis tilts
     th = pitch(P)[0]
     t = math.tan(th)
-    up = .78 - .255 * t + (120 * -.06 + 27.2 * -.089) / 147.2 / math.cos(th)
-    ch = .606 - .149 * t
-    assert cg_on_slope(P, th)[0] == pytest.approx((147.2 * up + 93.4 * ch) / 240.6, abs=1e-6)
+    up = .78 - .255 * t + (120 * -.06 + 35.6 * -.109) / 155.6 / math.cos(th)
+    ch = .612 - .149 * t
+    assert cg_on_slope(P, th)[0] == pytest.approx((155.6 * up + 108.3 * ch) / 263.9, abs=1e-6)
 
 
 def test_flat_cg_is_simple_average():
-    assert cg_on_slope(P, 0.0)[0] == pytest.approx((120 * .72 + 27.2 * .691 + 93.4 * .606) / 240.6)
+    assert cg_on_slope(P, 0.0)[0] == pytest.approx((120 * .72 + 35.6 * .671 + 108.3 * .612) / 263.9)
 
 
 def test_forces_by_hand():
     z = sizing(P)
-    assert z["pull_gravity_N"] == pytest.approx(240.6 * 9.81 * .19 / math.hypot(.19, .25))
+    assert z["pull_gravity_N"] == pytest.approx(263.9 * 9.81 * .19 / math.hypot(.19, .25))
     assert z["brake_hold_one_side_Nm"] == pytest.approx(z["pull_gravity_N"] * .0637)
     assert z["friction_needed"] == pytest.approx(.76)
 
 
 def test_side_margin_by_hand():
-    h = (120 * .71 + 27.2 * .401 + 93.4 * .149) / 240.6
+    h = (120 * .71 + 35.6 * .396 + 108.3 * .149) / 263.9
     assert side_margin(P) == pytest.approx(math.degrees(math.atan(.316 / h)))
 
 
@@ -131,9 +131,13 @@ def test_slips_exactly_when_friction_law_says():
     assert summary(simulate(P, "up", mu=need * 1.15))["end_x"] > 2.5
 
 
-def test_tips_without_arms_and_not_with(climb, descend):
+def test_falls_without_arms_and_not_with(climb, descend):
     assert not climb["tipped"] and not descend["tipped"]
-    assert simulate(P, "up", arm=False)["tipped"] and simulate(P, "down", arm=False)["tipped"]
+    # without them it always falls fast, and tips right over going up
+    up, down = simulate(P, "up", arm=False), simulate(P, "down", arm=False)
+    assert up["tipped"]
+    for r in (up, down):
+        assert summary(r)["max_pitch_rate_deg_s"] > 90
 
 
 def test_simulation_agrees_with_closed_form_on_where_it_tips():
@@ -145,15 +149,26 @@ def test_simulation_agrees_with_closed_form_on_where_it_tips():
 
 def test_turning():
     b = depth_bounds(P)
-    assert b["spin_m"] == pytest.approx(math.hypot(1.267, .64) + .06)
+    assert b["spin_m"] == pytest.approx(math.hypot(1.259, .64) + .06)
     for w in (1.2, 1.5):
         d = min_landing_depth(P, w)
         assert b["square_up_m"] - .06 <= d <= b["spin_m"] + .08     # goal tolerance 50 mm
     s = skid_turn(P)
-    assert s["moment_Nm"] == pytest.approx(.7 * 240.6 * 9.81 * .92 / 4)
+    assert s["moment_Nm"] == pytest.approx(.7 * 263.9 * 9.81 * .92 / 4)
 
 
 def test_trip_energy_by_hand():
     t = trip(P, 64, 60)
     assert t["height_m"] == pytest.approx(12.16)
-    assert t["climb_Wh"] * .6 * 3600 == pytest.approx(240.6 * 9.81 * (12.16 + .08 * 64 * pitch(P)[1]), rel=1e-6)
+    assert t["climb_Wh"] * .6 * 3600 == pytest.approx(263.9 * 9.81 * (12.16 + .08 * 64 * pitch(P)[1]), rel=1e-6)
+
+
+def test_sudden_catch_is_bounded_by_the_energy_method():
+    from run import catch_force
+    assert catch_force(100.0, 0.0, 1e5) == pytest.approx(200.0)       # suddenly applied load
+    k, slip = 2e5, 3.0
+    r = simulate(P, "up", arm_slip=slip, arm_k=k, arm_c=0.3 * math.sqrt(k * 250), T=56)
+    after = r["arm_N"][r["pitch"] < .12]
+    static = np.median(after[after > 0][-200:])                       # settled load
+    gap = P["landing_arm"]["length"] * math.radians(slip) - static / k   # the spring unloads first
+    assert 1.5 * static < after.max() <= catch_force(static, gap, k)

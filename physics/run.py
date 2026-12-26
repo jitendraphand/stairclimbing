@@ -61,6 +61,65 @@ def scenarios(p):
     return series, out
 
 
+def catch_force(static, gap, k):
+    """Peak force when a load whose static share is `static` drops `gap` onto a
+    spring k. Energy balance: static * (gap + x) = k x^2 / 2. An upper estimate:
+    it ignores losses in the tracks, step edges and seat drive."""
+    return static * (1 + math.sqrt(1 + 2 * k * gap / static))
+
+
+def one_arm(p, static):
+    """Can a drop put more on one arm than it was tested at? One arm takes all."""
+    a, th = p["landing_arm"], pitch(p)[0]
+    lim = a["tested_load"] * a["tested_factor"]
+    need = landing(p)["arm_angle_needed_deg"]
+    sims = []
+    for k in (1e5, 2e5, 4e5):
+        c = 0.3 * math.sqrt(k * 250)                    # about 15% damping, ASSUMED
+        for kind, deg, kw in (("stops short at the edge", 4.0, {"arm_fix": need - 4}),
+                              ("stops short at the edge", 8.0, {"arm_fix": need - 8}),
+                              ("gives way while lowering", 1.0, {"arm_slip": 1.0}),
+                              ("gives way while lowering", 3.0, {"arm_slip": 3.0})):
+            r = simulate(p, "up", arm_k=k, arm_c=c, T=56, **kw)
+            seen = r["arm_N"] * ((r["pitch"] < 0.12) | ("edge" in kind))   # only after the fault
+            i = int(np.argmax(seen))
+            f = float(seen[i])
+            sims.append({"case": kind, "deg": deg, "stiffness_N_m": k, "peak_N": f,
+                         "pitch_at_peak_deg": float(np.degrees(r["pitch"][i])),
+                         "gap_mm": 1000 * a["length"] * math.radians(deg) * (
+                             math.cos(math.radians(need) - th) if "edge" in kind else 0.99),
+                         "yield_factor": lim / f, "tipped": r["tipped"]})
+    table = [{"gap_mm": g, **{f"k_{int(k / 1e3)}k": catch_force(static, g / 1000, k) for k in (1e5, 2e5, 4e5)}}
+             for g in (0, 2, 5, 10, 20, 50)]
+    return {"simulated": sims, "energy_method": table}
+
+
+def no_arms(p):
+    """Crossing the edge without the arms: does the outcome hold up when the
+    rider's lean and the leveller's speed change?"""
+    lean = p["rider"]["lean"] * p["rider"]["lean_fraction"]
+    rows = []
+    for d in ("up", "down"):
+        for e in (-lean, 0.0, lean):
+            for rate in (10.0, 15.0, 25.0):
+                r = summary(simulate(variant(p, rider__s=p["rider"]["s"] + e, leveller__rate=rate), d, arm=False))
+                rows.append({"direction": d, "rider_shift_m": e, "leveller_deg_s": rate, "tipped": r["tipped"],
+                             "max_pitch_rate_deg_s": r["max_pitch_rate_deg_s"],
+                             "max_seat_tilt_deg": r["max_deck_tilt_deg"]})
+    return rows
+
+
+def steepest(p, spare=0.0):
+    """Steepest stair (deg) the landing arms reach with `spare` degrees of swing left."""
+    best = 0.0
+    for deg in np.arange(20, 46, 0.1):
+        q = variant(p, stair__rise=0.25 * math.tan(math.radians(deg)))
+        need = max(landing(variant(q, rider__mass=m))["arm_angle_needed_deg"] for m in (45.0, 120.0))
+        if need <= p["landing_arm"]["max_angle"] - spare:
+            best = deg
+    return best
+
+
 def estops(p):
     """Stop at 8 phases of one nosing spacing, going down and up, normal and locked."""
     d = pitch(p)[1]
@@ -126,6 +185,16 @@ def main():
     r = series["climb 150x300 stair, rider leaning uphill"]
     k = (r["x"] > 0.6) & (r["x"] < 1.6)
     res["gentle_stair_rock_deg"] = np.degrees(np.ptp(r["pitch"][k]))
+    steady = max(v["peak_arm_N"] for k, v in res["scenarios"].items() if "lean" in k and "150x300" not in k)
+    A = p["landing_arm"]
+    res["one_arm_catch"] = one_arm(p, steady)
+    res["one_arm_limits"] = {"steady_worst_N": steady, "other_arm_lets_go_N": 1.5 * steady,
+                             "sudden_zero_gap_N": 2 * steady,
+                             "yield_at_N": A["tested_load"] * A["tested_factor"],
+                             "actuator_hold_limit_N": A["actuator_hold"] / A["actuator_ratio"],
+                             "actuator_move_limit_N": A["actuator_move"] / A["actuator_ratio"]}
+    res["no_arms"] = no_arms(p)
+    res["steepest_stair_deg"] = {f"{s:.0f} deg spare": steepest(p, s) for s in (0.0, 3.0)}
     res["estop"] = estops(p)
     res["envelope"], res["cg_sweep"] = envelope(p)
     res["turn"] = {"bounds": depth_bounds(p), "skid": skid_turn(p)}

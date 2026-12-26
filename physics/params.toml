@@ -18,25 +18,25 @@ wall_clearance = 0.03
 
 [track]               # CAD log: s = CAD y + 0.460, w = CAD z
 # Rollers seen from the side: [s, w of centre, radius to the outside of the belt]
-rollers = [[-0.070, 0.135, 0.078], [0.0, 0.060, 0.060], [0.920, 0.060, 0.060], [1.032, 0.225, 0.087]]
+rollers = [[-0.062, 0.135, 0.078], [0.0, 0.058, 0.058], [0.920, 0.058, 0.058], [1.032, 0.225, 0.087]]
 gauge = 0.536         # centre to centre of the two tracks
 belt_width = 0.096
 
 [envelope]            # overall plan size
-length = 1.267
+length = 1.259        # CAD: idler y -0.522, r 0.078; sprocket y 0.572, r 0.087
 width = 0.640
 
 [chassis]             # everything that tilts with the tracks. Masses from the CAD log
-mass = 93.4
-s = 0.606
+mass = 108.3
+s = 0.612
 w = 0.149
-inertia = 12.0        # pitch, about its own CG, ESTIMATED
+inertia = 14.0        # pitch, about its own CG, ESTIMATED
 
 [deck]                # seat, backrest, footrest, electronics: on the levelling pin
-mass = 27.2
-s = -0.089            # CG relative to the pin, deck level
-w = 0.146
-inertia = 3.0         # ESTIMATED
+mass = 35.6
+s = -0.109            # CG relative to the pin, deck level
+w = 0.141
+inertia = 4.0         # ESTIMATED
 pivot_s = 0.780
 pivot_w = 0.255
 max_tilt = 42.0       # levelling is one-way, 0 to this
@@ -56,6 +56,13 @@ length = 0.375
 wheel_radius = 0.045
 max_angle = 65.0
 rate = 5.0            # deg/s, ASSUMED
+stiffness = 1.5e5     # N/m at the feet, both arms, ASSUMED
+damping = 4.0e3       # N s/m, both arms, ASSUMED
+tested_load = 1800.0  # N on one foot, CAD stress test
+tested_factor = 2.0   # lowest yield factor found at that load (chassis mount)
+actuator_ratio = 4.42 # one actuator's force per unit foot load (3.8 kN for 0.86 kN)
+actuator_hold = 9000.0
+actuator_move = 6000.0
 
 [antitip]             # sliding legs at the downhill end
 reach = 0.290         # wheel centre beyond the downhill end of the flat run
@@ -68,12 +75,12 @@ drive_radius = 0.0637
 efficiency = 0.60     # battery to belt (motor, gearbox, belt flexing)
 belt_loss = 0.08      # extra belt pull as a fraction of weight
 standby_power = 40.0
-battery_wh = 640.0
+battery_wh = 512.0
 usable = 0.8
 estop_time = 0.25     # s to bring the belt to rest
 
 [leveller]
-rate = 15.0           # deg/s, ASSUMED
+rate = 8.0            # deg/s, from the CAD log (15 mm/s at the actuators)
 gain = 3.0            # 1/s, tilt error to rate
 deadband = 0.3        # deg
 lever = 0.103         # pin height above the actuator line, deck level
