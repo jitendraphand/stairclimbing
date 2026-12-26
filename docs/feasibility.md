@@ -9,7 +9,7 @@ Paper study only. Nothing here has been built or tested, and no result below sho
 1. **It needs landings about 1.5 m deep and flights at least 1.0 m wide** to turn 180° between flights. Many stairwells have landings only as deep as the flight is wide, often 1.0 to 1.2 m, and it does not fit those. Even castors do not rescue it: the machine is 1.28 m long over its covers and must stand square to the next flight, which takes 1.31 m.
 2. **Shortening it to fit costs tipping margin.** To stand square on a 1.22 m landing, the flat track run must drop from 920 to about 830 mm. The best rocking margin with a leaning rider then falls from about 7.2° to 4.1°.
 3. **The landing arms are essential.** Without them the simulated machine falls over the top step edge, turning at over 115°/s. Going up it tips right over in 8 of 9 runs. Going down it stayed upright in all 9, but threw the seat to 28° to 42°. With them, and slow edges, it tilts at 3 to 6°/s and the seat stays within about 1.1° of level.
-   - **Their reach sets the stair limit.** With a 120 kg rider leaning downhill they run out at 37.4°, below the CAD's 38° limit ([details](#over-the-top-and-bottom-edges)).
+   - **Their reach sets the stair limit.** With a 120 kg rider leaning downhill they run out at 37.4°, so the limit is now 36° ([details](#over-the-top-and-bottom-edges)).
    - **Their strength now covers most drops I simulated, not all.** Slipping lugs can exceed the 3 kN test ([details](#sudden-loads-on-the-landing-arms)).
 4. **Plain rubber friction is not enough.** 190 x 250 mm stairs need a grip coefficient of 0.76. The track lugs must hook the step edges. At 0.7 the model cannot climb, and slides down at about 0.5 m/s.
 5. **Power and energy are easy.** Four floors up and down takes about 37 minutes and 50 Wh, about 12% of the usable battery. Slower edges and slower arms account for about 14 of those minutes.
@@ -82,7 +82,7 @@ Step edges are 314 mm apart along the slope. The tracks touch three of them for 
   | Stair | Leaning 150 mm downhill | Upright | Leaning uphill |
   |---|---|---|---|
   | 37.2° (190 x 250 mm) | 64.6° | 59.5° | 54.6° |
-  | 38° (CAD limit) | 66.2°, out of reach | 60.9° | 55.9° |
+  | 38° (earlier CAD limit) | 66.2°, out of reach | 60.9° | 55.9° |
 
   In the simulation of that 38° case, the arms hit their stop and the foot interlock halts the tracks. The machine does not fall, but it halts with its weight about 15 mm past the top edge, resting lightly on both feet. How to recover from there is not specified or simulated. **Limit stairs to 36°, or lengthen the arms.** At 45° the interlock also refuses. With it switched off, the machine partly falls, at 37°/s.
 - **Arm load** peaks at about 0.91 kN for the pair, 0.97 kN with a leaning rider.
@@ -180,7 +180,7 @@ This includes 30 mm wall clearance and a 100 mm gap between flights, but no stee
 
 ### Operating limits this suggests
 
-- Stairs up to 36° with a rider leaning up to 150 mm, for example 180 x 250 mm. That keeps 3° of arm swing spare with a heavy rider leaning downhill. The CAD's 38° limit needs the rider upright, or longer arms.
+- Stairs up to 36° with a rider leaning up to 150 mm, for example 180 x 250 mm. That keeps 3° of arm swing spare with a heavy rider leaning downhill. The earlier 38° limit needs the rider upright, or longer arms.
 - Rider 45 to 120 kg. Lighter riders have more tipping margin.
 - Belt fastened, since lean is what uses up the margin.
 - Flights at least 1.0 m wide, landings at least 1.5 m deep on paper and 1.6 m in practice.
@@ -193,7 +193,7 @@ This includes 30 mm wall clearance and a 100 mm gap between flights, but no stee
 | Failure | What the model shows | Meant to reduce it | Status |
 |---|---|---|---|
 | Landing arms do not deploy | Falls over the edge at over 115°/s and often tips over going up | Tracks stop at the top edge until both feet report load and both arm positions agree | Specified. The model has one combined foot, so it cannot check left against right |
-| Arms run out of reach (steep stair, rider leaning downhill) | From 37.4° with a 120 kg rider. The interlock stops the machine right at the edge | Stair limit, chest strap, foot interlock | **Not resolved:** the CAD limit is 38° |
+| Arms run out of reach (steep stair, rider leaning downhill) | From 37.4° with a 120 kg rider. The interlock stops the machine right at the edge | Stair limit, chest strap, foot interlock | Limit lowered from 38° to 36° in the build steps. The 190 x 250 mm design stairs (37.2°) now need longer arms |
 | One arm fails under load | All 0.97 kN on the other arm, up to 1.5 kN if it lets go suddenly | One arm and actuator sized for 3 kN | Stress tested in CAD only |
 | Arms stop short or slip | 0.2 kN if the interlock works, up to 2.3 kN if not | Stop the tracks if the arms slip or stop short. Soft tyres | Tyre stiffness specified, not measured |
 | Lugs lose the edge (worn, wet, rounded or carpeted) | Slides down at about 0.5 m/s with the belts at 0.1 m/s. Up to 3.7 kN on one arm | Pull test per step type. Detect slip. The brakes cannot help once the lugs slip | **Not resolved:** no slip detection is specified |

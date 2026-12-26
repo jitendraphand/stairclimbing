@@ -9,7 +9,7 @@ A battery-powered tracked platform that carries one seated person up and down a 
 | Weight | 150.6 kg empty, 270.6 kg loaded |
 | Size | 1277 x 640 mm over the tracks |
 | Four floors up and back | About 37 minutes, 12% of the usable battery |
-| Steepest stair | 36° suggested. The CAD says 38°, but the landing arms cannot reach that far if a heavy rider leans downhill |
+| Steepest stair | 36°. The landing arms run out of reach at 37.4° if a heavy rider leans downhill |
 
 - [Feasibility study](docs/feasibility.md): verdict, results, failure modes, open questions
 - [3D model](https://claude.ai/artifact/WXGxfKKZyaq6Ba4N2LJDN9) (private to its owner until shared)
